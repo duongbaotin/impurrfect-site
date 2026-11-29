@@ -6,9 +6,11 @@ interface Props {
   categories: { name: string; count: number }[];
   moods: MenuMood[];
   spirits: MenuSpirit[];
+  /** /menu-preview only: adds the EN | VI bindings; /menu keeps plain English. */
+  bilingual?: boolean;
 }
 
-const { categories, moods, spirits } = Astro.props;
+const { categories, moods, spirits, bilingual = false } = Astro.props;
 
 const categoryShortLabels: Record<string, string> = {
   all: 'All',
@@ -59,7 +61,7 @@ const tabs = [
           @click={`setCategory(${JSON.stringify(tab.key)})`}
         >
           <span
-            x-text={`isVie ? ${JSON.stringify(tab.labelVie)} : ${JSON.stringify(tab.label)}`}
+            x-text={bilingual ? `isVie ? ${JSON.stringify(tab.labelVie)} : ${JSON.stringify(tab.label)}` : undefined}
           >
             {tab.label}
           </span>
@@ -85,9 +87,18 @@ const tabs = [
             :aria-expanded="openDrawer === 'taste'"
             @click="toggleDrawer('taste')"
           >
-            <span x-show="!activeMood" x-text={`isVie ? ${JSON.stringify(menuUiVie.taste)} : 'Taste'`}>Taste</span>
+            <span
+              x-show="!activeMood"
+              x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.taste)} : 'Taste'` : undefined}
+            >
+              Taste
+            </span>
             <span x-show="activeMood" x-cloak>
-              <span x-text={`isVie ? ${JSON.stringify(menuUiVie.taste)} : 'Taste'`}>Taste</span>: <span x-text="activeMoodLabel"></span>
+              <span
+                x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.taste)} : 'Taste'` : undefined}
+              >
+                Taste
+              </span>: <span x-text="activeMoodLabel"></span>
             </span>
             <svg
               class="h-3 w-3 shrink-0 transition-transform duration-200"
@@ -111,9 +122,18 @@ const tabs = [
             :aria-expanded="openDrawer === 'spirit'"
             @click="toggleDrawer('spirit')"
           >
-            <span x-show="!activeSpirit" x-text={`isVie ? ${JSON.stringify(menuUiVie.spirit)} : 'Spirit'`}>Spirit</span>
+            <span
+              x-show="!activeSpirit"
+              x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.spirit)} : 'Spirit'` : undefined}
+            >
+              Spirit
+            </span>
             <span x-show="activeSpirit" x-cloak>
-              <span x-text={`isVie ? ${JSON.stringify(menuUiVie.spirit)} : 'Spirit'`}>Spirit</span>: <span x-text="activeSpiritLabel"></span>
+              <span
+                x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.spirit)} : 'Spirit'` : undefined}
+              >
+                Spirit
+              </span>: <span x-text="activeSpiritLabel"></span>
             </span>
             <svg
               class="h-3 w-3 shrink-0 transition-transform duration-200"
@@ -137,7 +157,11 @@ const tabs = [
             @click="clearDrinkFilters()"
             aria-label="Clear drink filters"
           >
-            <span x-text={`isVie ? ${JSON.stringify(menuUiVie.clear)} : 'Clear'`}>Clear</span> ✕
+            <span
+              x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.clear)} : 'Clear'` : undefined}
+            >
+              Clear
+            </span> ✕
           </button>
         </div>
 
@@ -146,9 +170,17 @@ const tabs = [
           x-show="isFiltered"
           x-cloak
         >
-          <span x-text={`isVie ? ${JSON.stringify(menuUiVie.showing)} : 'Showing'`}>Showing</span>
+          <span
+            x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.showing)} : 'Showing'` : undefined}
+          >
+            Showing
+          </span>
           <span class="font-medium text-[var(--pv-text)]" x-text="visibleCount">0</span>
-          <span x-text={`isVie ? ${JSON.stringify(menuUiVie.drinks)} : 'drinks'`}>drinks</span>
+          <span
+            x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.drinks)} : 'drinks'` : undefined}
+          >
+            drinks
+          </span>
         </div>
       </div>
 
@@ -178,7 +210,7 @@ const tabs = [
             >
               <span
                 class="truncate"
-                x-text={`isVie ? ${JSON.stringify(mood.labelVie ?? mood.label)} : ${JSON.stringify(mood.label)}`}
+                x-text={bilingual ? `isVie ? ${JSON.stringify(mood.labelVie ?? mood.label)} : ${JSON.stringify(mood.label)}` : undefined}
               >
                 {mood.label}
               </span>
@@ -220,7 +252,7 @@ const tabs = [
             >
               <span
                 class="truncate"
-                x-text={`isVie ? ${JSON.stringify(spirit.labelVie ?? spirit.label)} : ${JSON.stringify(spirit.label)}`}
+                x-text={bilingual ? `isVie ? ${JSON.stringify(spirit.labelVie ?? spirit.label)} : ${JSON.stringify(spirit.label)}` : undefined}
               >
                 {spirit.label}
               </span>

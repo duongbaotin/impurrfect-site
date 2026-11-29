@@ -10,9 +10,11 @@ interface Props {
     description: string;
     items: PreviewMenuItemData[];
   };
+  /** /menu-preview only: enables the EN | VI switch for this section and its cards. */
+  bilingual?: boolean;
 }
 
-const { category: cat } = Astro.props;
+const { category: cat, bilingual = false } = Astro.props;
 const categoryExpr = JSON.stringify(cat.category);
 
 // VI heading/subtext live in categories.ts. Rendered server-side and swapped by
@@ -40,14 +42,14 @@ const sortedGroups = [...grouped.entries()];
   <div class="border-b border-[var(--pv-border)] pb-2">
     <h2
       class="pv-price font-display text-xl tracking-wider uppercase md:text-2xl"
-      x-text={`isVie ? ${JSON.stringify(nameVie)} : ${JSON.stringify(cat.category)}`}
+      x-text={bilingual ? `isVie ? ${JSON.stringify(nameVie)} : ${JSON.stringify(cat.category)}` : undefined}
     >
       {cat.category}
     </h2>
     {cat.description && (
       <p
         class="pv-desc font-accent mt-1 text-xs md:text-sm"
-        x-text={`isVie ? ${JSON.stringify(descriptionVie)} : ${JSON.stringify(cat.description)}`}
+        x-text={bilingual ? `isVie ? ${JSON.stringify(descriptionVie)} : ${JSON.stringify(cat.description)}` : undefined}
       >
         {cat.description}
       </p>
@@ -55,7 +57,7 @@ const sortedGroups = [...grouped.entries()];
   </div>
 
   <div class="space-y-4">
-    {ungrouped.map((item) => <PreviewMenuItem item={item} />)}
+    {ungrouped.map((item) => <PreviewMenuItem item={item} bilingual={bilingual} />)}
 
     {sortedGroups.map(([sub, items]) => (
       <div
@@ -64,12 +66,12 @@ const sortedGroups = [...grouped.entries()];
       >
         <h3
           class="pv-desc border-b border-[var(--pv-border)] pb-1 font-display text-xs tracking-widest uppercase"
-          x-text={`isVie ? ${JSON.stringify(menuSubcategoriesVie[sub] ?? sub)} : ${JSON.stringify(sub)}`}
+          x-text={bilingual ? `isVie ? ${JSON.stringify(menuSubcategoriesVie[sub] ?? sub)} : ${JSON.stringify(sub)}` : undefined}
         >
           {sub}
         </h3>
         <div class="space-y-1">
-          {items.map((item) => <PreviewMenuItem item={item} />)}
+          {items.map((item) => <PreviewMenuItem item={item} bilingual={bilingual} />)}
         </div>
       </div>
     ))}

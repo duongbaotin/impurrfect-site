@@ -14,6 +14,11 @@ import '../../styles/menu-preview.css';
 // canonical active/unavailable rows only (44 items); testing drinks stay on
 // /menu-preview until promoted in Baserow.
 
+// This route has no language toggle: drop the VI labels so no Vietnamese
+// string ships in /menu's HTML. (The shared components gate on `isVie` too.)
+const englishOnly = <T extends { key: string; label: string }>(entries: T[]) =>
+  entries.map(({ key, label }) => ({ key, label }));
+
 const tagline = 'Street-rescue cats, honest drinks, zero pretension.';
 
 const items = await getCollection('menuBaserow');
@@ -40,13 +45,11 @@ const previewItems = menuCategories.flatMap((cat) =>
     category: cat.category,
     subcategory: item.subcategory ?? null,
     moods: moodKeysFor(item),
-    // Provided for the shared card components' `localized()` helper. /menu has
-    // no language toggle (data-lang-toggle absent), so only the English values
-    // are ever rendered here.
+    // English only: the shared cards' `localized()` helper reads these base
+    // fields back. This route has no language toggle (no `data-lang-toggle`), so
+    // no Vietnamese value or VI key ships in its HTML.
     description: item.description,
-    descriptionVie: item.descriptionVie ?? null,
     ingredients: item.ingredients ?? null,
-    ingredientsVie: item.ingredientsVie ?? null,
   }))
 );
 
@@ -72,8 +75,8 @@ const featuredItems = menuCategories.flatMap((cat) =>
     class="menu-preview"
     x-data="menuPreview"
     data-items={JSON.stringify(previewItems)}
-    data-moods={JSON.stringify(menuMoods)}
-    data-spirits={JSON.stringify(menuSpirits)}
+    data-moods={JSON.stringify(englishOnly(menuMoods))}
+    data-spirits={JSON.stringify(englishOnly(menuSpirits))}
   >
     <MenuHeader tagline={tagline} compact={true} />
 
@@ -83,8 +86,8 @@ const featuredItems = menuCategories.flatMap((cat) =>
 
     <PreviewFilterBar
       categories={categoryTabs}
-      moods={menuMoods}
-      spirits={menuSpirits}
+      moods={englishOnly(menuMoods)}
+      spirits={englishOnly(menuSpirits)}
     />
 
     <PreviewFeaturedSection items={featuredItems} />

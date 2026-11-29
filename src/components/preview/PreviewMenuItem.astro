@@ -5,9 +5,14 @@ import { menuUiVie } from '../../data/menu-i18n-vie';
 
 interface Props {
   item: PreviewMenuItemData;
+  /**
+   * Opt-in language switching. Only /menu-preview passes true, so /menu and
+   * /menu-v0 receive markup with no Vietnamese strings and no extra bindings.
+   */
+  bilingual?: boolean;
 }
 
-const { item } = Astro.props;
+const { item, bilingual = false } = Astro.props;
 const unavailable = item.available === false;
 const imgSrc = resolveMenuImage(item.image);
 const isPhoto = item.image?.endsWith('.webp') ?? false;
@@ -102,7 +107,7 @@ const viewerHandler = imgSrc
           {item.featured && !unavailable && (
             <span
               class="pv-stamp"
-              x-text={`isVie ? ${JSON.stringify(menuUiVie.staffFavorite)} : 'staff favorite'`}
+              x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.staffFavorite)} : 'staff favorite'` : undefined}
             >
               staff favorite
             </span>
@@ -135,7 +140,7 @@ const viewerHandler = imgSrc
       {hasIngredients && (
         <p
           class="pv-ingredients max-w-xl text-[11px] leading-relaxed font-light"
-          x-text={`localized(${keyExpr}, 'ingredients')`}
+          x-text={bilingual ? `localized(${keyExpr}, 'ingredients')` : undefined}
         >
           {item.ingredients}
         </p>
@@ -144,7 +149,10 @@ const viewerHandler = imgSrc
       {((item.tags && item.tags.length > 0) || unavailable) && (
         <div class="mt-1.5 flex flex-wrap items-center gap-2">
           {item.tags?.map((tag) => (
-            <span class="pv-tag rounded-sm" x-text={`tagLabel(${JSON.stringify(tag)})`}>
+            <span
+              class="pv-tag rounded-sm"
+              x-text={bilingual ? `tagLabel(${JSON.stringify(tag)})` : undefined}
+            >
               {tag}
             </span>
           ))}
@@ -152,7 +160,7 @@ const viewerHandler = imgSrc
           {unavailable && (
             <span
               class="pv-unavailable rounded-sm"
-              x-text={`isVie ? ${JSON.stringify(menuUiVie.unavailable)} : 'Currently unavailable'`}
+              x-text={bilingual ? `isVie ? ${JSON.stringify(menuUiVie.unavailable)} : 'Currently unavailable'` : undefined}
             >
               Currently unavailable
             </span>
@@ -169,7 +177,7 @@ const viewerHandler = imgSrc
         <div class="pt-2">
           <p
             class="pv-desc pv-story max-w-xl text-xs leading-relaxed font-light"
-            x-text={`localized(${keyExpr}, 'description')`}
+            x-text={bilingual ? `localized(${keyExpr}, 'description')` : undefined}
           >
             {item.description}
           </p>

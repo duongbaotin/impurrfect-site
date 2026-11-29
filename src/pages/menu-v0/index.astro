@@ -14,6 +14,11 @@ import '../../styles/menu-preview.css';
 // Baserow cutover. Unlinked from the nav, noindex, and excluded from the sitemap.
 // The live customer menu is /menu; staging is /menu-preview.
 
+// This route has no language toggle: drop the VI labels so no Vietnamese
+// string ships in /menu's HTML. (The shared components gate on `isVie` too.)
+const englishOnly = <T extends { key: string; label: string }>(entries: T[]) =>
+  entries.map(({ key, label }) => ({ key, label }));
+
 const tagline = 'Street-rescue cats, honest drinks, zero pretension.';
 
 const items = await getCollection('menu');
@@ -42,10 +47,10 @@ const previewItems = menuCategories.flatMap((cat) =>
     moods: moodKeysFor(item),
     // Same shape as /menu and /menu-preview so `localized()` never blanks a card.
     // This archive route has no language toggle, so only English renders.
+    // English only: this payload feeds the shared cards' `localized()` helper,
+    // which needs the base fields but never a Vietnamese value on this route.
     description: item.description,
-    descriptionVie: item.descriptionVie ?? null,
     ingredients: item.ingredients ?? null,
-    ingredientsVie: item.ingredientsVie ?? null,
   }))
 );
 
@@ -65,8 +70,8 @@ const categoryTabs = menuCategories.map((cat) => ({
     class="menu-preview"
     x-data="menuPreview"
     data-items={JSON.stringify(previewItems)}
-    data-moods={JSON.stringify(menuMoods)}
-    data-spirits={JSON.stringify(menuSpirits)}
+    data-moods={JSON.stringify(englishOnly(menuMoods))}
+    data-spirits={JSON.stringify(englishOnly(menuSpirits))}
   >
     <MenuHeader tagline={tagline} compact={true} />
 
@@ -76,8 +81,8 @@ const categoryTabs = menuCategories.map((cat) => ({
 
     <PreviewFilterBar
       categories={categoryTabs}
-      moods={menuMoods}
-      spirits={menuSpirits}
+      moods={englishOnly(menuMoods)}
+      spirits={englishOnly(menuSpirits)}
     />
 
     <div id="preview-menu-list" class="mt-8 space-y-14">

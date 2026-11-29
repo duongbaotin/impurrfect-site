@@ -91,13 +91,14 @@ const featuredItems = menuCategories.flatMap((cat) =>
       categories={categoryTabs}
       moods={menuMoods}
       spirits={menuSpirits}
+      bilingual={true}
     />
 
-    <PreviewFeaturedSection items={featuredItems} />
+    <PreviewFeaturedSection items={featuredItems} bilingual={true} />
 
     <div id="preview-menu-list" class="mt-8 space-y-14">
       {menuCategories.map((cat) => (
-        <PreviewMenuCategory category={cat} />
+        <PreviewMenuCategory category={cat} bilingual={true} />
       ))}
     </div>
 
