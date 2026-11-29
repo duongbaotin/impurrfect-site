@@ -7,40 +7,43 @@ export interface CategoryMeta {
   order: number;
 }
 
+// PO decision (2026-11-29): category headers and subtitles stay in English in
+// both languages. The `*Vie` fields intentionally mirror the English strings so
+// the VI toggle never shows a translated category name.
 export const categories: CategoryMeta[] = [
   {
     name: "Signature",
-    nameVie: "Món Chữ Ký",
+    nameVie: "Signature",
     description: "Honest concoctions poured with genuine care.",
-    descriptionVie: "Pha chế thật lòng, chăm từng ly một.",
+    descriptionVie: "Honest concoctions poured with genuine care.",
     order: 1,
   },
   {
     name: "Zero Alcohol",
-    nameVie: "Không Cồn",
+    nameVie: "Zero Alcohol",
     description: "All the craft, zero proof — for slow nights and clear heads.",
-    descriptionVie: "Đủ vị, không cồn — cho đêm chậm và cái đầu tỉnh.",
+    descriptionVie: "All the craft, zero proof — for slow nights and clear heads.",
     order: 2,
   },
   {
     name: "Cocktails",
-    nameVie: "Cocktail",
+    nameVie: "Cocktails",
     description: "Comforting classics and unpretentious pours.",
-    descriptionVie: "Ly kinh điển dễ uống, không màu mè.",
+    descriptionVie: "Comforting classics and unpretentious pours.",
     order: 3,
   },
   {
     name: "Mixed Beers",
-    nameVie: "Bia Pha",
+    nameVie: "Mixed Beers",
     description: "Cold beers mixed the way the regulars like them.",
-    descriptionVie: "Bia lạnh pha đúng kiểu khách quen vẫn gọi.",
+    descriptionVie: "Cold beers mixed the way the regulars like them.",
     order: 4,
   },
   {
     name: "Snacks",
-    nameVie: "Món Nhắm",
+    nameVie: "Snacks",
     description: "Simple bites to soak up the drinks.",
-    descriptionVie: "Món ăn kèm đơn giản để đưa cay.",
+    descriptionVie: "Simple bites to soak up the drinks.",
     order: 5,
   },
   {

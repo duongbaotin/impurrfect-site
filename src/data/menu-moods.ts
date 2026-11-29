@@ -17,12 +17,12 @@ export interface MenuSpirit {
 // Preview-only mood pills. Most are tag matches; Staff Favorites comes from
 // `featured`. Zero Alcohol is a first-class category.
 export const menuMoods: MenuMood[] = [
-  { key: 'featured', label: '★ Staff Favorites', labelVie: '★ Quán Thích' },
-  { key: 'refreshing', label: 'Refreshing', labelVie: 'Sảng Khoái' },
-  { key: 'spirit', label: 'Spirit-Forward', labelVie: 'Nặng Cồn' },
-  { key: 'sour-tart', label: 'Sour & Tart', labelVie: 'Chua & Chát' },
-  { key: 'sweet-fruity', label: 'Sweet & Fruity', labelVie: 'Ngọt & Trái Cây' },
-  { key: 'savory-spiced', label: 'Savory & Spiced', labelVie: 'Đậm & Cay' },
+  { key: 'featured', label: '★ Staff Favorites', labelVie: '★ Bọn Mình Thích' },
+  { key: 'refreshing', label: 'Refreshing', labelVie: 'Tươi Mát' },
+  { key: 'spirit', label: 'Spirit-Forward', labelVie: 'Đậm Rượu' },
+  { key: 'sour-tart', label: 'Sour & Tart', labelVie: 'Chua Thanh & Dịu' },
+  { key: 'sweet-fruity', label: 'Sweet & Fruity', labelVie: 'Ngọt Dịu & Trái Cây' },
+  { key: 'savory-spiced', label: 'Savory & Spiced', labelVie: 'Đậm Đà & Cay Ấm' },
 ];
 
 // Base spirits matching Cocktails `subcategory` values.
@@ -32,7 +32,7 @@ export const menuSpirits: MenuSpirit[] = [
   { key: 'Rum-based', label: 'Rum' },
   { key: 'Vodka-based', label: 'Vodka' },
   { key: 'Tequila-based', label: 'Tequila' },
-  { key: 'Mixed Spirits', label: 'Mixed Spirits', labelVie: 'Nhiều Loại' },
+  { key: 'Mixed Spirits', label: 'Mixed Spirits', labelVie: 'Mixed Spirits' },
 ];
 
 type MoodSource = Pick<MenuItemData, 'featured' | 'tags' | 'subcategory'>;

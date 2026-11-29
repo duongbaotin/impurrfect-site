@@ -5,65 +5,68 @@
 // a per-row value must stay in the row so the bar can edit it without a deploy.
 //
 // Voice: plain Saigon Vietnamese, same nouns a bartender uses, no hype and no
-// exclamation marks. Final wording review is tracked on IMP-12 checklist 64
-// (brand-marketing, Grounded Confidant guide).
+// exclamation marks. PO copy pass (2026-11-29) settled the flavor tags, mood
+// labels and filter chrome below.
 
 /** Flag keys as stored in Baserow `flavor_tags`. Unknown keys fall back to English. */
 export const menuTagsVie: Record<string, string> = {
-  Aromatic: 'Thơm Hương',
+  Aromatic: 'Thơm Dịu',
   Balanced: 'Cân Bằng',
-  Bitter: 'Đắng',
-  Bold: 'Mạnh Vị',
-  Botanical: 'Thực Vật',
+  Bitter: 'Đắng Nhẹ',
+  Bold: 'Đậm Đà',
+  Botanical: 'Thảo Mộc',
   Citrus: 'Cam Chanh',
-  Clean: 'Trong Trẻo',
+  Clean: 'Thanh Vị',
   Coffee: 'Cà Phê',
-  Crispy: 'Giòn Rụm',
-  Earthy: 'Mùi Đất',
-  Effervescent: 'Sủi Bọt',
+  Crispy: 'Giòn Tan',
+  Earthy: 'Mộc Mạc',
+  Effervescent: 'Sủi Tăm',
   Floral: 'Hương Hoa',
   Fruity: 'Trái Cây',
-  Herbal: 'Thảo Dược',
-  Nutty: 'Béo Hạt',
-  Refreshing: 'Sảng Khoái',
-  Rich: 'Tròn Vị',
-  Salty: 'Vị Mặn',
-  Savory: 'Đậm Vị',
+  Herbal: 'Thảo Mộc',
+  Nutty: 'Bùi Béo',
+  Refreshing: 'Tươi Mát',
+  Rich: 'Đầy Đặn',
+  Salty: 'Mằn Mặn',
+  Savory: 'Đậm Đà',
   Simple: 'Mộc Mạc',
-  Smoky: 'Khói',
-  Sour: 'Chua',
-  Spiced: 'Cay Nồng',
-  'Spirit-Forward': 'Nặng Cồn',
-  Sweet: 'Ngọt',
-  Tart: 'Chát',
+  Smoky: 'Mùi Khói',
+  Sour: 'Vị Chua',
+  Spiced: 'Cay Ấm',
+  'Spirit-Forward': 'Đậm Vị Rượu',
+  Sweet: 'Ngọt Dịu',
+  Tart: 'Chua Thanh',
   Tropical: 'Nhiệt Đới',
   Velvety: 'Mịn Mượt',
 };
 
-/** Baserow `menu_subcategory` headings rendered above a Cocktails group. */
+/**
+ * Baserow `menu_subcategory` headings rendered above a Cocktails group.
+ * PO decision (2026-11-29): spirit subcategory headings stay in English in VI.
+ */
 export const menuSubcategoriesVie: Record<string, string> = {
-  'Gin-based': 'Nền Gin',
-  'Vodka-based': 'Nền Vodka',
-  'Rum-based': 'Nền Rum',
-  'Whiskey-based': 'Nền Whiskey',
-  'Tequila-based': 'Nền Tequila',
-  'Mixed Spirits': 'Nhiều Loại',
-  'Zero Alcohol': 'Không Cồn',
-  'Signature Cocktails': 'Cocktail Chữ Ký',
+  'Gin-based': 'Gin-based',
+  'Vodka-based': 'Vodka-based',
+  'Rum-based': 'Rum-based',
+  'Whiskey-based': 'Whiskey-based',
+  'Tequila-based': 'Tequila-based',
+  'Mixed Spirits': 'Mixed Spirits',
+  'Zero Alcohol': 'Zero Alcohol',
+  'Signature Cocktails': 'Signature Cocktails',
 };
 
 /** Filter bar, card badges and empty state. */
 export const menuUiVie = {
   all: 'Tất Cả',
-  taste: 'Vị',
-  spirit: 'Nền',
-  clear: 'Xoá',
-  showing: 'Đang hiện',
+  taste: 'Gu vị',
+  spirit: 'Rượu nền',
+  clear: 'Bỏ chọn',
+  showing: 'Có',
   drinks: 'ly',
-  noMatches: 'Không có ly nào khớp bộ lọc.',
-  clearFilter: 'Xoá bộ lọc',
-  unavailable: 'Tạm hết',
-  staffFavorite: 'quán thích',
-  featuredTitle: 'Nổi Bật & Đặc Biệt',
-  featuredSub: 'Ly mới, món theo mùa, và gợi ý tối nay.',
+  noMatches: 'Chưa có ly nào đúng gu này rồi.',
+  clearFilter: 'Xem lại tất cả',
+  unavailable: 'Tối nay hết',
+  staffFavorite: 'bọn mình thích',
+  featuredTitle: 'Đặc Biệt Tối Nay',
+  featuredSub: 'Món mới, vị theo mùa, hoặc ly bọn mình tâm đắc nhất.',
 } as const;
