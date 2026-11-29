@@ -40,6 +40,12 @@ const previewItems = menuCategories.flatMap((cat) =>
     category: cat.category,
     subcategory: item.subcategory ?? null,
     moods: moodKeysFor(item),
+    // Same shape as /menu and /menu-preview so `localized()` never blanks a card.
+    // This archive route has no language toggle, so only English renders.
+    description: item.description,
+    descriptionVie: item.descriptionVie ?? null,
+    ingredients: item.ingredients ?? null,
+    ingredientsVie: item.ingredientsVie ?? null,
   }))
 );
 

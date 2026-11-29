@@ -2,7 +2,11 @@ export interface MenuItemData {
   name: string;
   price: string;
   description: string;
+  /** Vietnamese story copy from Baserow `web_description_vie`; blank falls back to `description`. */
+  descriptionVie?: string | null;
   ingredients?: string;
+  /** Vietnamese guest ingredients from Baserow `web_ingredients_vie`; blank falls back to `ingredients`. */
+  ingredientsVie?: string | null;
   tags?: string[];
   featured?: boolean;
   /** Preview badge: drives the spotlight carousel and the inline promo badge. */

@@ -1,5 +1,6 @@
 ---
 import type { MenuMood, MenuSpirit } from '../../data/menu-moods';
+import { menuUiVie } from '../../data/menu-i18n-vie';
 
 interface Props {
   categories: { name: string; count: number }[];
@@ -18,13 +19,24 @@ const categoryShortLabels: Record<string, string> = {
   Snacks: 'Snacks',
 };
 
+// VI tab labels. `lang` is only ever 'vi' when the page opts in (data-lang-toggle
+// on /menu-preview), so /menu keeps the English tabs.
+const categoryShortLabelsVie: Record<string, string> = {
+  all: menuUiVie.all,
+  Signature: 'Chữ Ký',
+  'Zero Alcohol': 'Không Cồn',
+  Cocktails: 'Cocktail',
+  'Mixed Beers': 'Bia',
+  Snacks: 'Món Nhắm',
+};
+
 const tabs = [
   { key: 'all', label: 'All' },
   ...categories.map((category) => ({
     key: category.name,
     label: categoryShortLabels[category.name] ?? category.name,
   })),
-];
+].map((tab) => ({ ...tab, labelVie: categoryShortLabelsVie[tab.key] ?? tab.label }));
 ---
 
 <div
@@ -46,7 +58,11 @@ const tabs = [
           :aria-pressed={`activeCategory === ${JSON.stringify(tab.key)}`}
           @click={`setCategory(${JSON.stringify(tab.key)})`}
         >
-          {tab.label}
+          <span
+            x-text={`isVie ? ${JSON.stringify(tab.labelVie)} : ${JSON.stringify(tab.label)}`}
+          >
+            {tab.label}
+          </span>
         </button>
       ))}
     </div>
@@ -69,9 +85,9 @@ const tabs = [
             :aria-expanded="openDrawer === 'taste'"
             @click="toggleDrawer('taste')"
           >
-            <span x-show="!activeMood">Taste</span>
+            <span x-show="!activeMood" x-text={`isVie ? ${JSON.stringify(menuUiVie.taste)} : 'Taste'`}>Taste</span>
             <span x-show="activeMood" x-cloak>
-              Taste: <span x-text="activeMoodLabel"></span>
+              <span x-text={`isVie ? ${JSON.stringify(menuUiVie.taste)} : 'Taste'`}>Taste</span>: <span x-text="activeMoodLabel"></span>
             </span>
             <svg
               class="h-3 w-3 shrink-0 transition-transform duration-200"
@@ -95,9 +111,9 @@ const tabs = [
             :aria-expanded="openDrawer === 'spirit'"
             @click="toggleDrawer('spirit')"
           >
-            <span x-show="!activeSpirit">Spirit</span>
+            <span x-show="!activeSpirit" x-text={`isVie ? ${JSON.stringify(menuUiVie.spirit)} : 'Spirit'`}>Spirit</span>
             <span x-show="activeSpirit" x-cloak>
-              Spirit: <span x-text="activeSpiritLabel"></span>
+              <span x-text={`isVie ? ${JSON.stringify(menuUiVie.spirit)} : 'Spirit'`}>Spirit</span>: <span x-text="activeSpiritLabel"></span>
             </span>
             <svg
               class="h-3 w-3 shrink-0 transition-transform duration-200"
@@ -121,7 +137,7 @@ const tabs = [
             @click="clearDrinkFilters()"
             aria-label="Clear drink filters"
           >
-            Clear ✕
+            <span x-text={`isVie ? ${JSON.stringify(menuUiVie.clear)} : 'Clear'`}>Clear</span> ✕
           </button>
         </div>
 
@@ -130,7 +146,9 @@ const tabs = [
           x-show="isFiltered"
           x-cloak
         >
-          Showing <span class="font-medium text-[var(--pv-text)]" x-text="visibleCount">0</span> drinks
+          <span x-text={`isVie ? ${JSON.stringify(menuUiVie.showing)} : 'Showing'`}>Showing</span>
+          <span class="font-medium text-[var(--pv-text)]" x-text="visibleCount">0</span>
+          <span x-text={`isVie ? ${JSON.stringify(menuUiVie.drinks)} : 'drinks'`}>drinks</span>
         </div>
       </div>
 
@@ -158,7 +176,12 @@ const tabs = [
               :aria-pressed={`activeMood === ${JSON.stringify(mood.key)}`}
               @click={`toggleMood(${JSON.stringify(mood.key)})`}
             >
-              <span class="truncate">{mood.label}</span>
+              <span
+                class="truncate"
+                x-text={`isVie ? ${JSON.stringify(mood.labelVie ?? mood.label)} : ${JSON.stringify(mood.label)}`}
+              >
+                {mood.label}
+              </span>
               <span
                 class="ml-1 text-[var(--pv-accent)] font-semibold"
                 x-show={`activeMood === ${JSON.stringify(mood.key)}`}
@@ -195,7 +218,12 @@ const tabs = [
               :aria-pressed={`activeSpirit === ${JSON.stringify(spirit.key)}`}
               @click={`toggleSpirit(${JSON.stringify(spirit.key)})`}
             >
-              <span class="truncate">{spirit.label}</span>
+              <span
+                class="truncate"
+                x-text={`isVie ? ${JSON.stringify(spirit.labelVie ?? spirit.label)} : ${JSON.stringify(spirit.label)}`}
+              >
+                {spirit.label}
+              </span>
               <span
                 class="ml-1 text-[var(--pv-accent)] font-semibold"
                 x-show={`activeSpirit === ${JSON.stringify(spirit.key)}`}

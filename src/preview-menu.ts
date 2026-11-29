@@ -2,7 +2,10 @@
 // Preview-only Alpine component shared by /menu-preview's filter bar, section
 // wrappers and drink cards. Registered once from src/alpine.ts.
 
+import { menuTagsVie } from './data/menu-i18n-vie';
+
 const THEME_KEY = 'impurrfect-menu-preview-theme';
+const LANG_KEY = 'impurrfect-menu-lang';
 
 // Preview is a single route instance; a module-level timer survives Alpine's
 // method `this` binding (the event target) and is cleared on swap.
@@ -19,9 +22,18 @@ export function registerMenuPreview(Alpine) {
     openDrawer: null,
     openKeys: [],
     theme: 'dark',
+    // EN | VI toggle. `langEnabled` is opt-in per route (data-lang-toggle) so
+    // the shared card/category components never switch language on /menu.
+    lang: 'en',
+    langEnabled: false,
     _onBeforeSwap: null,
 
     init() {
+      this.langEnabled = this.$el.dataset.langToggle === 'true';
+      if (this.langEnabled) {
+        this.setLang(this.detectLang(), false);
+      }
+
       try {
         this.items = JSON.parse(this.$el.dataset.items || '[]');
       } catch {
@@ -51,6 +63,7 @@ export function registerMenuPreview(Alpine) {
       this._onBeforeSwap = () => {
         document.documentElement.removeAttribute('data-preview');
         document.documentElement.removeAttribute('data-preview-theme');
+        if (this.langEnabled) document.documentElement.setAttribute('lang', 'en');
       };
       document.addEventListener('astro:before-swap', this._onBeforeSwap);
     },
@@ -103,16 +116,26 @@ export function registerMenuPreview(Alpine) {
       );
     },
 
+    // The one gate every template uses: the toggle must also be enabled on this
+    // route, so /menu (no data-lang-toggle) can never render Vietnamese.
+    get isVie() {
+      return this.langEnabled && this.lang === 'vi';
+    },
+
     get activeMoodLabel() {
       if (!this.activeMood) return '';
       const found = this.moods.find((m) => m.key === this.activeMood);
-      return found ? found.label : this.activeMood;
+      if (!found) return this.activeMood;
+      if (this.isVie) return found.labelVie || found.label;
+      return found.label;
     },
 
     get activeSpiritLabel() {
       if (!this.activeSpirit) return '';
       const found = this.spirits.find((s) => s.key === this.activeSpirit);
-      return found ? found.label : this.activeSpirit;
+      if (!found) return this.activeSpirit;
+      if (this.isVie) return found.labelVie || found.label;
+      return found.label;
     },
 
     isMoodAvailable(moodKey) {
@@ -291,6 +314,50 @@ export function registerMenuPreview(Alpine) {
 
     toggleTheme() {
       this.setTheme(this.theme === 'dark' ? 'paper' : 'dark');
+    },
+
+    // --- EN | VI -------------------------------------------------------
+    // Stored choice wins; first visit follows the phone's language. /menu-preview
+    // only: `langEnabled` stays false elsewhere, so the shared components keep
+    // rendering English on /menu.
+    detectLang() {
+      try {
+        const stored = localStorage.getItem(LANG_KEY);
+        if (stored === 'vi' || stored === 'en') return stored;
+      } catch {}
+      const preferred =
+        navigator.language || (navigator.languages && navigator.languages[0]) || 'en';
+      return preferred.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+    },
+
+    setLang(value, persist = true) {
+      this.lang = value === 'vi' ? 'vi' : 'en';
+      if (this.langEnabled) {
+        document.documentElement.setAttribute('lang', this.lang);
+      }
+      if (persist) {
+        try {
+          localStorage.setItem(LANG_KEY, this.lang);
+        } catch {}
+      }
+    },
+
+    // Single source for the localized card text: `items` carries both languages
+    // (see the preview page payload), so a card never needs the strings inline.
+    localized(key, field) {
+      const entry = this.items.find((item) => item.key === key);
+      if (!entry) return '';
+      const english = entry[field] ?? '';
+      if (!this.isVie) return english;
+
+      const vieField = field === 'description' ? 'descriptionVie' : 'ingredientsVie';
+      const vie = entry[vieField];
+      return typeof vie === 'string' && vie.trim() ? vie.trim() : english;
+    },
+
+    tagLabel(tag) {
+      if (!this.isVie) return tag;
+      return menuTagsVie[tag] ?? tag;
     },
   }));
 }

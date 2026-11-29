@@ -26,6 +26,7 @@ src/
 │   ├── BrandNameWord.astro → Reusable branded "impurrfect" word
 │   ├── preview/            → Shared interactive menu UX (theme toggle, sticky filters, featured spotlight, collapsible cards)
 │   │   ├── PreviewThemeToggle.astro
+│   │   ├── PreviewLanguageToggle.astro → Floating `[ EN | VI ]` pill, /menu-preview only (IMP-12)
 │   │   ├── PreviewFilterBar.astro
 │   │   ├── PreviewFeaturedSection.astro → Featured & Specials spotlight carousel (Baserow `featured_tag`)
 │   │   ├── PreviewMenuCategory.astro
@@ -44,12 +45,13 @@ src/
 ├── content/menu/*.yaml     → One YAML per menu item (archive behind /menu-v0)
 ├── content.config.ts       → Zod schema + `menu` (YAML), `menuBaserow` (/menu) and `menuBaserowPreview` (/menu-preview) collections
 ├── data/
-│   ├── categories.ts       → Category metadata (name, description, order)
-│   ├── menu-moods.ts       → Preview mood-pill definitions + `moodKeysFor()` mapping
+│   ├── categories.ts       → Category metadata (name, nameVie, description, descriptionVie, order)
+│   ├── menu-moods.ts       → Preview mood-pill definitions (+ VI labels) and `moodKeysFor()` mapping
+│   ├── menu-i18n-vie.ts    → Vietnamese strings for the EN | VI toggle: flavor tags, subcategory headings, filter/UI chrome
 │   └── menu.ts             → TypeScript types
 ├── lib/
 │   └── menu-images.ts      → Shared `image` basename → hashed asset URL lookup
-├── preview-menu.ts         → `menuPreview` Alpine data: filters, expand state, theme persistence
+├── preview-menu.ts         → `menuPreview` Alpine data: filters, expand state, theme persistence, EN/VI language state
 ├── alpine.ts               → Alpine plugins, `mobileNav` store, viewer + preview registrations
 ├── viewer.ts               → `registerImageViewer`: singleton `open-viewer` relay, drag-down, pinch/wheel/double-tap zoom
 └── styles/
@@ -87,6 +89,8 @@ scripts/
 | Menu collapsible drink card + thumbnail column | `src/components/preview/PreviewMenuItem.astro` — ingredients/tags/unavailable collapsed, story description in drawer with `.pv-story` styling; promo badge (`.pv-promo-badge`) and struck-through price (`.pv-price-was`) when `featuredTag` / `promoPrice` are set |
 | Featured & Specials spotlight carousel (image-on-top swipe cards) | `src/components/preview/PreviewFeaturedSection.astro` + carousel styles in `src/styles/menu-preview.css` (`.pv-featured-*`). Hidden whenever any category/taste/spirit filter is active |
 | Menu 2-segment theme switch (`🌙 Dark \| ☀️ Light`) | `src/components/preview/PreviewThemeToggle.astro` |
+| Floating `[ EN \| VI ]` language pill (`/menu-preview` only) | `src/components/preview/PreviewLanguageToggle.astro` + `.pv-lang-*` in `src/styles/menu-preview.css`; state in `src/preview-menu.ts` (`lang`, `setLang`, `isVie`, `detectLang`) |
+| Vietnamese UI copy / flavor-tag translations | `src/data/menu-i18n-vie.ts`; category headings in `src/data/categories.ts` (`nameVie`, `descriptionVie`) |
 | Image viewer (zoom, drag-dismiss) | `src/components/lightbox/ImageViewer.astro` — singleton, mounted in MainLayout |
 | CTA button styling | Any `a` with `class="bg-gold ..."` |
 | Branded "impurrfect" word | `src/components/BrandNameWord.astro` — accepts `normalCase` prop |
@@ -123,6 +127,7 @@ scripts/
 | Change what `/menu` shows | Baserow rows with `status = active` / `unavailable` (44 canonical items) |
 | Change what `/menu-preview` shows | The same rows **plus** complete `status = testing` rows (64 items); incomplete testing rows are skipped |
 | Add a web image key / description / tags / ingredients | Baserow `web_image`, `web_description`, `flavor_tags`, `web_ingredients` on the recipe row. All are required for a testing row to render |
+| Add Vietnamese copy (EN \| VI toggle) | Baserow `web_description_vie` + `web_ingredients_vie` on the recipe row; category headings live in `src/data/categories.ts` (`nameVie`, `descriptionVie`), flavor tags and filter chrome in `src/data/menu-i18n-vie.ts`. Blank VI copy falls back to English per item |
 | Reorder drinks within a category | Change `menu_order` in Baserow (whole number, unique per category) |
 | Mark a drink unavailable | Set Baserow `status = unavailable` |
 | Edit the legacy static YAML archive (`/menu-v0`) | Edit `src/content/menu/*.yaml` — not customer-facing |
@@ -150,7 +155,9 @@ scripts/
 | `name` | ✅ | string | Drink name; must be non-empty after trim |
 | `price` | ✅ | string | Must match `/^VND \d+k( \/ \d+k)?$/`, e.g. `"VND 180k"` or `"VND 79k / 109k"`. Build fails otherwise |
 | `description` | ✅ | string | Description text; must be non-empty after trim |
+| `descriptionVie` | ❌ | string | Optional Vietnamese story (Baserow `web_description_vie`); shown only when the `/menu-preview` EN \| VI toggle is on VI, otherwise English |
 | `ingredients` | ❌ | string | Guest-facing concise list, e.g. `"Bourbon · Simple syrup · Orange twist"`; shown on preview cards while collapsed |
+| `ingredientsVie` | ❌ | string | Optional Vietnamese ingredient list (Baserow `web_ingredients_vie`); blank falls back to `ingredients` |
 | `category` | ✅ | string | `z.enum` built from `categories.ts` — unknown names fail the build |
 | `order` | ❌ | integer | Default `0` (sorts before positive numbers); must be whole |
 | `tags` | ❌ | string[] | e.g. `["Smoky", "Bitter"]`; each tag must be non-empty |

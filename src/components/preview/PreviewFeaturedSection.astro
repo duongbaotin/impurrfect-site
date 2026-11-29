@@ -1,6 +1,8 @@
 ---
 import type { PreviewMenuItemData } from '../../data/menu';
 import { resolveMenuImage } from '../../lib/menu-images';
+import { menuSubcategoriesVie, menuUiVie } from '../../data/menu-i18n-vie';
+import { categories } from '../../data/categories';
 
 // /menu-preview only: "Featured & Specials" spotlight carousel. Image-on-top
 // vertical cards in a native scroll-snap track, so a guest sees one card plus a
@@ -19,16 +21,31 @@ function categoryLabel(category: string, subcategory?: string): string {
   return short ? `${category} · ${short}` : category;
 }
 
+// VI eyebrow: category heading + subcategory, both from the shared dictionaries.
+function categoryLabelVie(category: string, subcategory?: string): string {
+  const cat = categories.find((entry) => entry.name === category)?.nameVie ?? category;
+  const bare = subcategory?.replace(/\s*-based$/i, '').trim();
+  if (!bare) return cat;
+  const subVie =
+    menuSubcategoriesVie[subcategory as string] ??
+    menuSubcategoriesVie[`${bare}-based`] ??
+    bare;
+  return `${cat} · ${subVie.replace(/^Nền\s+/i, '')}`;
+}
+
 const cards = items.map((item) => {
   const key = `featured/${item.key}`;
   return {
     ...item,
     key,
+    baseKey: item.key,
     contentId: `drink-${key.replace(/[^a-zA-Z0-9_-]+/g, '-')}`,
     keyExpr: JSON.stringify(key),
     imgSrc: resolveMenuImage(item.image),
     isPhoto: item.image?.endsWith('.webp') ?? false,
     label: categoryLabel(item.category, item.subcategory),
+    labelVie: categoryLabelVie(item.category, item.subcategory),
+    hasIngredients: Boolean(item.ingredients || item.ingredientsVie),
   };
 });
 
@@ -47,10 +64,14 @@ const singleCard = cards.length === 1;
           <h2
             id="pv-featured-title"
             class="pv-featured-title font-display text-xl tracking-wider uppercase md:text-2xl"
+            x-text={`isVie ? ${JSON.stringify(menuUiVie.featuredTitle)} : 'Featured & Specials'`}
           >
             Featured &amp; Specials
           </h2>
-          <p class="pv-featured-sub font-accent mt-1 text-xs md:text-sm">
+          <p
+            class="pv-featured-sub font-accent mt-1 text-xs md:text-sm"
+            x-text={`isVie ? ${JSON.stringify(menuUiVie.featuredSub)} : ${JSON.stringify("New pours, seasonal experiments, and tonight's picks.")}`}
+          >
             New pours, seasonal experiments, and tonight's picks.
           </p>
         </div>
@@ -109,7 +130,12 @@ const singleCard = cards.length === 1;
               {card.featuredTag && (
                 <span class="pv-promo-badge">[{card.featuredTag}]</span>
               )}
-              <span class="pv-featured-cat">{card.label}</span>
+              <span
+                class="pv-featured-cat"
+                x-text={`isVie ? ${JSON.stringify(card.labelVie)} : ${JSON.stringify(card.label)}`}
+              >
+                {card.label}
+              </span>
             </div>
 
             <!-- Zone 2: dual-mode image stage -->
@@ -198,8 +224,11 @@ const singleCard = cards.length === 1;
                   </svg>
                 </div>
 
-                {card.ingredients && (
-                  <p class="pv-ingredients mt-1 text-[11px] leading-relaxed font-light">
+                {card.hasIngredients && (
+                  <p
+                    class="pv-ingredients mt-1 text-[11px] leading-relaxed font-light"
+                    x-text={`localized(${JSON.stringify(card.baseKey)}, 'ingredients')`}
+                  >
                     {card.ingredients}
                   </p>
                 )}
@@ -207,7 +236,9 @@ const singleCard = cards.length === 1;
                 {card.tags && card.tags.length > 0 && (
                   <div class="mt-1.5 flex flex-wrap items-center gap-2">
                     {card.tags.map((tag) => (
-                      <span class="pv-tag rounded-sm">{tag}</span>
+                      <span class="pv-tag rounded-sm" x-text={`tagLabel(${JSON.stringify(tag)})`}>
+                        {tag}
+                      </span>
                     ))}
                   </div>
                 )}
@@ -219,7 +250,10 @@ const singleCard = cards.length === 1;
                   :aria-hidden={`!isExpanded(${card.keyExpr})`}
                 >
                   <div class="pt-2">
-                    <p class="pv-desc pv-story text-xs leading-relaxed font-light">
+                    <p
+                      class="pv-desc pv-story text-xs leading-relaxed font-light"
+                      x-text={`localized(${JSON.stringify(card.baseKey)}, 'description')`}
+                    >
                       {card.description}
                     </p>
                   </div>

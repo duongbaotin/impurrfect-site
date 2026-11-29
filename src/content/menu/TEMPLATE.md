@@ -14,12 +14,14 @@ Name your file something short and unique, like `my-new-drink.yaml`.
 name: "Drink Name"
 price: "VND 180k"              # always use "VND ...k" format
 description: "A short, tasty description of the drink."
+# descriptionVie: "Mô tả tiếng Việt."   # optional VI story, shown only when the EN | VI toggle is on
 category: "Cocktails"          # must match a category exactly (see below)
 
 # ---- Optional fields ----
 
 # order: 1                     # position in the list; lower = first (default: 0 / sorts first)
 # ingredients: "Bourbon · Simple syrup · Orange twist"  # concise guest-facing list (preview cards)
+# ingredientsVie: "Bourbon · Siro đường · Vỏ cam"       # optional VI ingredient list for the toggle
 # subcategory: "Whiskey-based" # groups drinks within a category
 # tags: ["Smoky", "Bitter"]    # flavor tags shown on the menu
 # featured: true               # adds a ★ staff favorite badge

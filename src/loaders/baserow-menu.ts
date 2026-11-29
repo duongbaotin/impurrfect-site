@@ -54,6 +54,9 @@ interface BaserowRecipeRow {
   web_image?: string | null;
   web_description?: string | null;
   web_ingredients?: string | null;
+  /** Vietnamese copy for the /menu-preview EN | VI toggle (IMP-12). */
+  web_description_vie?: string | null;
+  web_ingredients_vie?: string | null;
   price?: string | number | null;
   price_display?: string | null;
   featured_tag?: BaserowSelect | null;
@@ -385,6 +388,10 @@ export function createBaserowMenuLoader(
           name: row.recipe_name?.trim(),
           price: priceDisplay(row),
           description: row.web_description?.trim(),
+          // Vietnamese copy is optional per row; a blank value is dropped so the
+          // card falls back to English instead of rendering an empty story.
+          descriptionVie: row.web_description_vie?.trim() || undefined,
+          ingredientsVie: row.web_ingredients_vie?.trim() || undefined,
           ingredients:
             row.web_ingredients?.trim() ||
             (isSnack ? undefined : inferredIngredients.get(row.id)),

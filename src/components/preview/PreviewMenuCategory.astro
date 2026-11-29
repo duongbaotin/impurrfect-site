@@ -1,6 +1,8 @@
 ---
 import PreviewMenuItem from './PreviewMenuItem.astro';
 import type { PreviewMenuItemData } from '../../data/menu';
+import { categories } from '../../data/categories';
+import { menuSubcategoriesVie } from '../../data/menu-i18n-vie';
 
 interface Props {
   category: {
@@ -12,6 +14,12 @@ interface Props {
 
 const { category: cat } = Astro.props;
 const categoryExpr = JSON.stringify(cat.category);
+
+// VI heading/subtext live in categories.ts. Rendered server-side and swapped by
+// Alpine only when the page enables the toggle (`lang` stays 'en' on /menu).
+const meta = categories.find((entry) => entry.name === cat.category);
+const nameVie = meta?.nameVie ?? cat.category;
+const descriptionVie = meta?.descriptionVie ?? cat.description;
 
 const grouped = new Map<string, PreviewMenuItemData[]>();
 const ungrouped: PreviewMenuItemData[] = [];
@@ -30,11 +38,17 @@ const sortedGroups = [...grouped.entries()];
 
 <section class="space-y-6" x-show={`categoryVisible(${categoryExpr})`}>
   <div class="border-b border-[var(--pv-border)] pb-2">
-    <h2 class="pv-price font-display text-xl tracking-wider uppercase md:text-2xl">
+    <h2
+      class="pv-price font-display text-xl tracking-wider uppercase md:text-2xl"
+      x-text={`isVie ? ${JSON.stringify(nameVie)} : ${JSON.stringify(cat.category)}`}
+    >
       {cat.category}
     </h2>
     {cat.description && (
-      <p class="pv-desc font-accent mt-1 text-xs md:text-sm">
+      <p
+        class="pv-desc font-accent mt-1 text-xs md:text-sm"
+        x-text={`isVie ? ${JSON.stringify(descriptionVie)} : ${JSON.stringify(cat.description)}`}
+      >
         {cat.description}
       </p>
     )}
@@ -48,7 +62,10 @@ const sortedGroups = [...grouped.entries()];
         class="space-y-2"
         x-show={`subcategoryVisible(${categoryExpr}, ${JSON.stringify(sub)})`}
       >
-        <h3 class="pv-desc border-b border-[var(--pv-border)] pb-1 font-display text-xs tracking-widest uppercase">
+        <h3
+          class="pv-desc border-b border-[var(--pv-border)] pb-1 font-display text-xs tracking-widest uppercase"
+          x-text={`isVie ? ${JSON.stringify(menuSubcategoriesVie[sub] ?? sub)} : ${JSON.stringify(sub)}`}
+        >
           {sub}
         </h3>
         <div class="space-y-1">

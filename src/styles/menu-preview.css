@@ -131,7 +131,57 @@ html[data-preview] .menu-preview header .bg-charcoal {
   color: var(--pv-accent);
 }
 
+/* --- EN | VI language pill (/menu-preview only) --- */
+/* Deliberately small and floating: it must not compete with the menu or the
+   sticky filter bar, and it never sits inside document flow. */
+
+.pv-lang-pill {
+  position: fixed;
+  right: 1.25rem;
+  bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  border: 1px solid var(--pv-border);
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--pv-surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--pv-border) 45%, transparent);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.pv-lang-seg {
+  min-width: 2.15rem;
+  border-radius: 9999px;
+  padding: 0.28rem 0.45rem;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pv-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pv-lang-seg:hover {
+  color: var(--pv-text);
+}
+
+.pv-lang-seg[data-active='true'] {
+  background-color: color-mix(in srgb, var(--pv-accent) 18%, transparent);
+  color: var(--pv-accent);
+}
+
+.pv-lang-divider {
+  width: 1px;
+  height: 0.75rem;
+  background-color: var(--pv-border);
+}
+
 .pv-theme-seg:focus-visible,
+.pv-lang-seg:focus-visible,
 .pv-tab:focus-visible,
 .pv-pill:focus-visible,
 .pv-taste-trigger:focus-visible,

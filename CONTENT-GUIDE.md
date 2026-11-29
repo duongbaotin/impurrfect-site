@@ -69,6 +69,8 @@ Edit the matching row in Baserow `recipes` (`1258954`):
 | `price_display` | Optional override for multi-size prices, e.g. `VND 79k / 109k` |
 | `web_description` | Story shown in the tap-to-expand drawer (required) |
 | `web_ingredients` | Concise guest-facing ingredient list |
+| `web_description_vie` | Vietnamese story, shown when the guest picks `VI` on `/menu-preview`; blank falls back to `web_description` |
+| `web_ingredients_vie` | Vietnamese ingredient list for the `VI` toggle; blank falls back to `web_ingredients` |
 | `menu_category` | Must match a category in `src/data/categories.ts` |
 | `menu_subcategory` | Optional grouping inside a category |
 | `menu_order` | Sort position in its category; whole number, unique per category |
@@ -89,7 +91,9 @@ Open any `.yaml` file in `src/content/menu/`. These fields only affect the hidde
 name: string              # drink name (required, non-empty)
 price: string             # "VND 180k", or "VND 79k / 109k" for two sizes (required, format enforced)
 description: string       # description text (required, non-empty)
+descriptionVie?: string   # optional Vietnamese story (rendered only when the EN | VI toggle is on)
 ingredients?: string      # optional concise guest-facing list, e.g. "Bourbon · Simple syrup · Orange twist"
+ingredientsVie?: string   # optional Vietnamese ingredient list
 category: string          # must match a category name in src/data/categories.ts (enforced)
 subcategory?: string    # optional grouping within a category, e.g. "Whiskey-based"
 order: number             # sort position within category (lower = first); whole numbers only
@@ -134,8 +138,10 @@ Edit `src/data/categories.ts`. Each entry:
 
 ```ts
 {
-  name: "Category Name",       // must match the `category` field in YAML
+  name: "Category Name",       // must match the `category` field in Baserow / YAML
+  nameVie: "Tên Tiếng Việt",   // heading when the guest picks VI (staging only today)
   description: "Description",  // shown on the menu page
+  descriptionVie: "Mô tả",     // VI subtext under the VI heading
   order: 1,                    // sort position (lower = first)
 }
 ```
@@ -151,6 +157,7 @@ Edit `src/data/categories.ts`. Each entry:
 All three routes share the exact same modern dive-bar menu UX:
 
 - **Theme switch & control bar**: right-aligned `[ 🌙 Dark | ☀️ Light ]` switch sits below the header and above the filter bar. The active theme is highlighted, persists in `localStorage` (`impurrfect-menu-preview-theme`), and applies across menu sessions.
+- **Language pill `/menu-preview` only (IMP-12)**: a small floating `[ EN | VI ]` pill in the bottom-right corner switches the menu language with no reload. Drink stories (`web_description_vie`), ingredient lists (`web_ingredients_vie`), category headings/subtext (`nameVie` / `descriptionVie` in `src/data/categories.ts`), subcategory headings, flavor tags (`src/data/menu-i18n-vie.ts`) and filter chrome all switch together; drink names, prices and photo badges never change. A row with blank Vietnamese copy keeps its English text, so partial translation is safe. The choice is saved in `localStorage` (`impurrfect-menu-lang`) and a first visit follows the phone's language (`navigator.language` starting with `vi` → VI, otherwise EN). The pill is mounted on `/menu-preview` only — `/menu` is unaffected until the owner asks for it in production.
 - **Sticky filter bar** below the control bar: 6 compact category tabs (`All`, `Signature`, `Zero Alcohol`, `Cocktails`, `Beers`, `Snacks`) in a clean 3×2 grid on mobile screens (6-across on desktop) with zero horizontal drag. Drink filters feature dual triggers:
   - **`Taste ▾`**: opens a 2-column drawer of 6 taste moods (`★ Staff Favorites`, `Refreshing`, `Spirit-Forward`, `Sour & Tart`, `Sweet & Fruity`, `Savory & Spiced`).
   - **`Spirit ▾`**: opens a 2-column drawer of 6 base spirits (`Whiskey`, `Gin`, `Rum`, `Vodka`, `Tequila`, `Mixed Spirits`). Visible when viewing `All` or `Cocktails`; auto-clears when switching to `Zero Alcohol`, `Signature`, `Mixed Beers`, or `Snacks`.
@@ -175,6 +182,7 @@ All three routes share the exact same modern dive-bar menu UX:
 | **SEO / indexing** | Indexed, in `sitemap-0.xml`, linked in Nav | `noindex, nofollow`, excluded from sitemap, unlinked | `noindex, nofollow`, excluded from sitemap, unlinked |
 | **Purpose** | What real bar guests see right now | Review new drinks + soak-test Baserow/Zalo before promotion | Compare or restore the pre-Baserow lineup |
 | **Featured & Specials carousel** | Shown above the list in the `All` view | Shown above the list in the `All` view | Not shown |
+| **EN \| VI language pill** | Not mounted (staging rule) | Floating `[ EN \| VI ]` pill bottom-right | Not mounted |
 
 - The same validation rules apply on every route: a bad price, unknown category, or duplicate order inside a category fails the build with the drink's name.
 - `/menu` shows only rows with `status` = `active` / `unavailable`; `planning` / `retired` never render, and `testing` is excluded.

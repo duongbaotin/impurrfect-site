@@ -1,6 +1,7 @@
 ---
 import type { PreviewMenuItemData } from '../../data/menu';
 import { resolveMenuImage } from '../../lib/menu-images';
+import { menuUiVie } from '../../data/menu-i18n-vie';
 
 interface Props {
   item: PreviewMenuItemData;
@@ -12,6 +13,8 @@ const imgSrc = resolveMenuImage(item.image);
 const isPhoto = item.image?.endsWith('.webp') ?? false;
 const keyExpr = JSON.stringify(item.key);
 const contentId = `drink-${item.key.replace(/[^a-zA-Z0-9_-]+/g, '-')}`;
+// Either language counts as "has ingredients": a row may only carry the VI copy.
+const hasIngredients = Boolean(item.ingredients || item.ingredientsVie);
 const viewerHandler = imgSrc
   ? `window.dispatchEvent(new CustomEvent('open-viewer', { detail: { url: ${JSON.stringify(imgSrc)}, alt: ${JSON.stringify(item.name)} } }))`
   : undefined;
@@ -96,7 +99,14 @@ const viewerHandler = imgSrc
           {item.featuredTag && !unavailable && (
             <span class="pv-promo-badge">[{item.featuredTag}]</span>
           )}
-          {item.featured && !unavailable && <span class="pv-stamp">staff favorite</span>}
+          {item.featured && !unavailable && (
+            <span
+              class="pv-stamp"
+              x-text={`isVie ? ${JSON.stringify(menuUiVie.staffFavorite)} : 'staff favorite'`}
+            >
+              staff favorite
+            </span>
+          )}
         </h3>
         <span class="hidden flex-1 border-b border-dashed border-[var(--pv-border)] sm:block"></span>
         <span class="pv-price shrink-0 font-display text-sm font-medium">
@@ -122,8 +132,11 @@ const viewerHandler = imgSrc
         </svg>
       </div>
 
-      {item.ingredients && (
-        <p class="pv-ingredients max-w-xl text-[11px] leading-relaxed font-light">
+      {hasIngredients && (
+        <p
+          class="pv-ingredients max-w-xl text-[11px] leading-relaxed font-light"
+          x-text={`localized(${keyExpr}, 'ingredients')`}
+        >
           {item.ingredients}
         </p>
       )}
@@ -131,11 +144,18 @@ const viewerHandler = imgSrc
       {((item.tags && item.tags.length > 0) || unavailable) && (
         <div class="mt-1.5 flex flex-wrap items-center gap-2">
           {item.tags?.map((tag) => (
-            <span class="pv-tag rounded-sm">{tag}</span>
+            <span class="pv-tag rounded-sm" x-text={`tagLabel(${JSON.stringify(tag)})`}>
+              {tag}
+            </span>
           ))}
 
           {unavailable && (
-            <span class="pv-unavailable rounded-sm">Currently unavailable</span>
+            <span
+              class="pv-unavailable rounded-sm"
+              x-text={`isVie ? ${JSON.stringify(menuUiVie.unavailable)} : 'Currently unavailable'`}
+            >
+              Currently unavailable
+            </span>
           )}
         </div>
       )}
@@ -147,7 +167,10 @@ const viewerHandler = imgSrc
         :aria-hidden={`!isExpanded(${keyExpr})`}
       >
         <div class="pt-2">
-          <p class="pv-desc pv-story max-w-xl text-xs leading-relaxed font-light">
+          <p
+            class="pv-desc pv-story max-w-xl text-xs leading-relaxed font-light"
+            x-text={`localized(${keyExpr}, 'description')`}
+          >
             {item.description}
           </p>
         </div>

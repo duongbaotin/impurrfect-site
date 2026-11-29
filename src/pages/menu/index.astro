@@ -40,6 +40,13 @@ const previewItems = menuCategories.flatMap((cat) =>
     category: cat.category,
     subcategory: item.subcategory ?? null,
     moods: moodKeysFor(item),
+    // Provided for the shared card components' `localized()` helper. /menu has
+    // no language toggle (data-lang-toggle absent), so only the English values
+    // are ever rendered here.
+    description: item.description,
+    descriptionVie: item.descriptionVie ?? null,
+    ingredients: item.ingredients ?? null,
+    ingredientsVie: item.ingredientsVie ?? null,
   }))
 );
 

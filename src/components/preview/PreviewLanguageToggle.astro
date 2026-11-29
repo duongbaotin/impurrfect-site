@@ -1,0 +1,30 @@
+---
+// /menu-preview only (IMP-12 Phase 2): ultra-compact EN | VI pill.
+// State lives in the `menuPreview` Alpine component (`lang`, `setLang`);
+// the choice is persisted under localStorage `impurrfect-menu-lang`.
+// Mounted here only — /menu has no language toggle until the owner says so.
+---
+
+<div class="pv-lang-pill" role="group" aria-label="Menu language" x-cloak>
+  <button
+    type="button"
+    class="pv-lang-seg"
+    :data-active={`!isVie`}
+    :aria-pressed={`!isVie`}
+    aria-label="English menu"
+    @click="setLang('en')"
+  >
+    EN
+  </button>
+  <span class="pv-lang-divider" aria-hidden="true"></span>
+  <button
+    type="button"
+    class="pv-lang-seg"
+    :data-active={`isVie`}
+    :aria-pressed={`isVie`}
+    aria-label="Menu tiếng Việt"
+    @click="setLang('vi')"
+  >
+    VI
+  </button>
+</div>

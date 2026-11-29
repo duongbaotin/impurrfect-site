@@ -33,6 +33,10 @@ const menuSchema = z.object({
       'price must look like "VND 180k" (or "VND 79k / 109k" for two sizes)'
     ),
   description: z.string().trim().min(1, 'description must not be empty'),
+  // Vietnamese story + ingredient copy (/menu-preview toggle only). Optional by
+  // design: the loader drops blank values and the card falls back to English.
+  descriptionVie: z.string().trim().min(1).optional().nullable(),
+  ingredientsVie: z.string().trim().min(1).optional().nullable(),
   // Guest-facing concise ingredient list ("Bourbon · Simple syrup · Orange twist").
   ingredients: z.string().trim().min(1).optional(),
   // Derived from src/data/categories.ts: an unknown category silently drops the
