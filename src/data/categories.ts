@@ -13,7 +13,7 @@ export interface CategoryMeta {
 export const categories: CategoryMeta[] = [
   {
     name: "Signature",
-    nameVie: "Signature",
+    nameVie: "Signatures",
     description: "Honest concoctions poured with genuine care.",
     descriptionVie: "Honest concoctions poured with genuine care.",
     order: 1,

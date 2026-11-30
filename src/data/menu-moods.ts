@@ -17,7 +17,7 @@ export interface MenuSpirit {
 // Preview-only mood pills. Most are tag matches; Staff Favorites comes from
 // `featured`. Zero Alcohol is a first-class category.
 export const menuMoods: MenuMood[] = [
-  { key: 'featured', label: '★ Staff Favorites', labelVie: '★ Bọn Mình Thích' },
+  { key: 'featured', label: '★ Staff Favorites', labelVie: '★ Staff Favorites' },
   { key: 'refreshing', label: 'Refreshing', labelVie: 'Tươi Mát' },
   { key: 'spirit', label: 'Spirit-Forward', labelVie: 'Đậm Rượu' },
   { key: 'sour-tart', label: 'Sour & Tart', labelVie: 'Chua Thanh & Dịu' },

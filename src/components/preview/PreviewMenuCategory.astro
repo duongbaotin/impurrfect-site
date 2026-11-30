@@ -20,7 +20,9 @@ const categoryExpr = JSON.stringify(cat.category);
 // VI heading/subtext live in categories.ts. Rendered server-side and swapped by
 // Alpine only when the page enables the toggle (`lang` stays 'en' on /menu).
 const meta = categories.find((entry) => entry.name === cat.category);
-const nameVie = meta?.nameVie ?? cat.category;
+// PO decision (IMP-12): `Signature` renders as `Signatures` in both languages.
+const nameEn = cat.category === 'Signature' ? 'Signatures' : cat.category;
+const nameVie = meta?.nameVie ?? nameEn;
 const descriptionVie = meta?.descriptionVie ?? cat.description;
 
 const grouped = new Map<string, PreviewMenuItemData[]>();
@@ -42,9 +44,9 @@ const sortedGroups = [...grouped.entries()];
   <div class="border-b border-[var(--pv-border)] pb-2">
     <h2
       class="pv-price font-display text-xl tracking-wider uppercase md:text-2xl"
-      x-text={bilingual ? `isVie ? ${JSON.stringify(nameVie)} : ${JSON.stringify(cat.category)}` : undefined}
+      x-text={bilingual ? `isVie ? ${JSON.stringify(nameVie)} : ${JSON.stringify(nameEn)}` : undefined}
     >
-      {cat.category}
+      {nameEn}
     </h2>
     {cat.description && (
       <p

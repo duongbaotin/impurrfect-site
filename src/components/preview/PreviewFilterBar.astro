@@ -14,22 +14,22 @@ const { categories, moods, spirits, bilingual = false } = Astro.props;
 
 const categoryShortLabels: Record<string, string> = {
   all: 'All',
-  Signature: 'Signature',
+  Signature: 'Signatures',
   'Zero Alcohol': 'Zero Alcohol',
   Cocktails: 'Cocktails',
   'Mixed Beers': 'Beers',
   Snacks: 'Snacks',
 };
 
-// VI tab labels. `lang` is only ever 'vi' when the page opts in (data-lang-toggle
-// on /menu-preview), so /menu keeps the English tabs.
+// PO decision (IMP-12, 2026-11-30): category tabs stay English in both languages,
+// so the VI map mirrors the English map exactly.
 const categoryShortLabelsVie: Record<string, string> = {
-  all: menuUiVie.all,
-  Signature: 'Chữ Ký',
-  'Zero Alcohol': 'Không Cồn',
-  Cocktails: 'Cocktail',
-  'Mixed Beers': 'Bia',
-  Snacks: 'Món Nhắm',
+  all: 'All',
+  Signature: 'Signatures',
+  'Zero Alcohol': 'Zero Alcohol',
+  Cocktails: 'Cocktails',
+  'Mixed Beers': 'Beers',
+  Snacks: 'Snacks',
 };
 
 const tabs = [

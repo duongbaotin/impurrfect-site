@@ -33,7 +33,7 @@ export const menuTagsVie: Record<string, string> = {
   Smoky: 'Mùi Khói',
   Sour: 'Vị Chua',
   Spiced: 'Cay Ấm',
-  'Spirit-Forward': 'Đậm Vị Rượu',
+  'Spirit-Forward': 'Đậm Rượu',
   Sweet: 'Ngọt Dịu',
   Tart: 'Chua Thanh',
   Tropical: 'Nhiệt Đới',
@@ -66,7 +66,7 @@ export const menuUiVie = {
   noMatches: 'Chưa có ly nào đúng gu này rồi.',
   clearFilter: 'Xem lại tất cả',
   unavailable: 'Tối nay hết',
-  staffFavorite: 'bọn mình thích',
+  staffFavorite: 'staff favorite',
   featuredTitle: 'Đặc Biệt Tối Nay',
   featuredSub: 'Món mới, vị theo mùa, hoặc ly bọn mình tâm đắc nhất.',
 } as const;

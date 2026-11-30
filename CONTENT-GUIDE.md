@@ -139,9 +139,9 @@ Edit `src/data/categories.ts`. Each entry:
 ```ts
 {
   name: "Category Name",       // must match the `category` field in Baserow / YAML
-  nameVie: "Tên Tiếng Việt",   // heading when the guest picks VI (staging only today)
+  nameVie: "Category Name",     // copy the English string — category headings stay English in VI
   description: "Description",  // shown on the menu page
-  descriptionVie: "Mô tả",     // VI subtext under the VI heading
+  descriptionVie: "Description", // copy the English string — category subtext stays English in VI
   order: 1,                    // sort position (lower = first)
 }
 ```
@@ -157,8 +157,8 @@ Edit `src/data/categories.ts`. Each entry:
 All three routes share the exact same modern dive-bar menu UX:
 
 - **Theme switch & control bar**: right-aligned `[ 🌙 Dark | ☀️ Light ]` switch sits below the header and above the filter bar. The active theme is highlighted, persists in `localStorage` (`impurrfect-menu-preview-theme`), and applies across menu sessions.
-- **Language pill `/menu-preview` only (IMP-12)**: a small floating `[ EN | VI ]` pill in the bottom-right corner switches the menu language with no reload. Drink stories (`web_description_vie`), ingredient lists (`web_ingredients_vie`), category headings/subtext (`nameVie` / `descriptionVie` in `src/data/categories.ts`), subcategory headings, flavor tags (`src/data/menu-i18n-vie.ts`) and filter chrome all switch together; drink names, prices and photo badges never change. A row with blank Vietnamese copy keeps its English text, so partial translation is safe. The choice is saved in `localStorage` (`impurrfect-menu-lang`) and a first visit follows the phone's language (`navigator.language` starting with `vi` → VI, otherwise EN). The pill is mounted on `/menu-preview` only — `/menu` is unaffected until the owner asks for it in production.
-- **Sticky filter bar** below the control bar: 6 compact category tabs (`All`, `Signature`, `Zero Alcohol`, `Cocktails`, `Beers`, `Snacks`) in a clean 3×2 grid on mobile screens (6-across on desktop) with zero horizontal drag. Drink filters feature dual triggers:
+- **Language pill `/menu-preview` only (IMP-12)**: a small floating `[ EN | VI ]` pill in the bottom-right corner switches the menu language with no reload. Drink stories (`web_description_vie`), ingredient lists (`web_ingredients_vie`), flavor tags, mood-pill labels and filter chrome (`src/data/menu-i18n-vie.ts`, `src/data/menu-moods.ts`) all switch together; drink names, prices and photo badges never change. **Category headers/subtext, the category tabs (`Signatures`) and the `★ Staff Favorites` label stay in English in both languages** (`nameVie` / `descriptionVie` in `src/data/categories.ts` copy the English strings; `menuSubcategoriesVie` maps each key to itself; the VI tab map mirrors the English one). A row with blank Vietnamese copy keeps its English text, so partial translation is safe. The choice is saved in `localStorage` (`impurrfect-menu-lang`) and a first visit follows the phone's language (`navigator.language` starting with `vi` → VI, otherwise EN). The pill is mounted on `/menu-preview` only — `/menu` is unaffected until the owner asks for it in production.
+- **Sticky filter bar** below the control bar: 6 compact category tabs (`All`, `Signatures`, `Zero Alcohol`, `Cocktails`, `Beers`, `Snacks`) — English in both languages (`Signature` shows as `Signatures`) — in a clean 3×2 grid on mobile screens (6-across on desktop) with zero horizontal drag. Drink filters feature dual triggers:
   - **`Taste ▾`**: opens a 2-column drawer of 6 taste moods (`★ Staff Favorites`, `Refreshing`, `Spirit-Forward`, `Sour & Tart`, `Sweet & Fruity`, `Savory & Spiced`).
   - **`Spirit ▾`**: opens a 2-column drawer of 6 base spirits (`Whiskey`, `Gin`, `Rum`, `Vodka`, `Tequila`, `Mixed Spirits`). Visible when viewing `All` or `Cocktails`; auto-clears when switching to `Zero Alcohol`, `Signature`, `Mixed Beers`, or `Snacks`.
   - **Drinks-only scope & dynamic faceted filtering**: selecting any taste or spirit filter strictly excludes food (`Snacks`), and viewing the `Snacks` category tab completely hides the filter trigger bar. Options with 0 matching drinks in the current category/spirit are hidden in real time, and switching categories auto-clears incompatible filters so guests never see a 0-result dead end.

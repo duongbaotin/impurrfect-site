@@ -90,7 +90,7 @@ scripts/
 | Featured & Specials spotlight carousel (image-on-top swipe cards) | `src/components/preview/PreviewFeaturedSection.astro` + carousel styles in `src/styles/menu-preview.css` (`.pv-featured-*`). Hidden whenever any category/taste/spirit filter is active |
 | Menu 2-segment theme switch (`🌙 Dark \| ☀️ Light`) | `src/components/preview/PreviewThemeToggle.astro` |
 | Floating `[ EN \| VI ]` language pill (`/menu-preview` only) | `src/components/preview/PreviewLanguageToggle.astro` + `.pv-lang-*` in `src/styles/menu-preview.css`; state in `src/preview-menu.ts` (`lang`, `setLang`, `isVie`, `detectLang`) |
-| Vietnamese UI copy / flavor-tag translations | `src/data/menu-i18n-vie.ts`; category headings in `src/data/categories.ts` (`nameVie`, `descriptionVie`) |
+| Vietnamese UI copy / flavor-tag translations | `src/data/menu-i18n-vie.ts`; category headings in `src/data/categories.ts` (`nameVie`, `descriptionVie`, which mirror the English strings — categories, spirit subcategories, the tab labels and `★ Staff Favorites` stay English in VI) |
 | Image viewer (zoom, drag-dismiss) | `src/components/lightbox/ImageViewer.astro` — singleton, mounted in MainLayout |
 | CTA button styling | Any `a` with `class="bg-gold ..."` |
 | Branded "impurrfect" word | `src/components/BrandNameWord.astro` — accepts `normalCase` prop |
@@ -127,7 +127,7 @@ scripts/
 | Change what `/menu` shows | Baserow rows with `status = active` / `unavailable` (44 canonical items) |
 | Change what `/menu-preview` shows | The same rows **plus** complete `status = testing` rows (64 items); incomplete testing rows are skipped |
 | Add a web image key / description / tags / ingredients | Baserow `web_image`, `web_description`, `flavor_tags`, `web_ingredients` on the recipe row. All are required for a testing row to render |
-| Add Vietnamese copy (EN \| VI toggle) | Baserow `web_description_vie` + `web_ingredients_vie` on the recipe row; category headings live in `src/data/categories.ts` (`nameVie`, `descriptionVie`), flavor tags and filter chrome in `src/data/menu-i18n-vie.ts`. Blank VI copy falls back to English per item |
+| Add Vietnamese copy (EN \| VI toggle) | Baserow `web_description_vie` + `web_ingredients_vie` on the recipe row; flavor tags and filter chrome in `src/data/menu-i18n-vie.ts`; mood labels in `src/data/menu-moods.ts`. Category headings and spirit subcategory headings deliberately stay English (`nameVie` / `descriptionVie` mirror the English strings; `menuSubcategoriesVie` maps each key to itself). Blank VI copy falls back to English per item |
 | Reorder drinks within a category | Change `menu_order` in Baserow (whole number, unique per category) |
 | Mark a drink unavailable | Set Baserow `status = unavailable` |
 | Edit the legacy static YAML archive (`/menu-v0`) | Edit `src/content/menu/*.yaml` — not customer-facing |
