@@ -32,8 +32,8 @@ The live menu is driven by **Baserow** (`recipes` table `1258954`). The old YAML
 
 | Route | What it is | Data source | Indexed? |
 |---|---|---|---|
-| `/menu` | Live customer QR menu | Baserow rows with `status = active` / `unavailable` (44 items) | Yes — in sitemap + nav |
-| `/menu-preview` | Permanent staging sandbox | Same Baserow table **plus** complete `status = testing` rows (64 items) | No — `noindex`, unlinked, excluded from sitemap |
+| `/menu` | Live customer QR menu | Baserow rows with `status = active` / `unavailable` (46 items) | Yes — in sitemap + nav |
+| `/menu-preview` | Permanent staging sandbox | Same Baserow table **plus** complete `status = testing` rows (65 items) | No — `noindex`, unlinked, excluded from sitemap |
 | `/menu-v0` | Hidden backup of the pre-Baserow lineup | `src/content/menu/*.yaml` | No — `noindex`, unlinked, excluded from sitemap |
 
 To change what guests see, edit the Baserow row. To change the backup archive only, edit the YAML.
@@ -157,7 +157,7 @@ Edit `src/data/categories.ts`. Each entry:
 All three routes share the exact same modern dive-bar menu UX:
 
 - **Theme switch & control bar**: right-aligned `[ 🌙 Dark | ☀️ Light ]` switch sits below the header and above the filter bar. The active theme is highlighted, persists in `localStorage` (`impurrfect-menu-preview-theme`), and applies across menu sessions.
-- **Language pill `/menu-preview` only (IMP-12)**: a small floating `[ EN | VI ]` pill in the bottom-right corner switches the menu language with no reload. Drink stories (`web_description_vie`), ingredient lists (`web_ingredients_vie`), flavor tags, mood-pill labels and filter chrome (`src/data/menu-i18n-vie.ts`, `src/data/menu-moods.ts`) all switch together; drink names, prices and photo badges never change. **Category headers/subtext, the category tabs (`Signatures`) and the `★ Staff Favorites` label stay in English in both languages** (`nameVie` / `descriptionVie` in `src/data/categories.ts` copy the English strings; `menuSubcategoriesVie` maps each key to itself; the VI tab map mirrors the English one). A row with blank Vietnamese copy keeps its English text, so partial translation is safe. The choice is saved in `localStorage` (`impurrfect-menu-lang`) and a first visit follows the phone's language (`navigator.language` starting with `vi` → VI, otherwise EN). The pill is mounted on `/menu-preview` only — `/menu` is unaffected until the owner asks for it in production.
+- **Language pill `/menu` + `/menu-preview` (IMP-12)**: a small floating `[ EN | VI ]` pill in the bottom-right corner switches the menu language with no reload. Drink stories (`web_description_vie`), ingredient lists (`web_ingredients_vie`), flavor tags, mood-pill labels and filter chrome (`src/data/menu-i18n-vie.ts`, `src/data/menu-moods.ts`) all switch together; drink names, prices and photo badges never change. **Category headers/subtext, the category tabs (`Signatures`) and the `★ Staff Favorites` label stay in English in both languages** (`nameVie` / `descriptionVie` in `src/data/categories.ts` copy the English strings; `menuSubcategoriesVie` maps each key to itself; the VI tab map mirrors the English one). A row with blank Vietnamese copy keeps its English text, so partial translation is safe. The choice is saved in `localStorage` (`impurrfect-menu-lang`) and a first visit follows the phone's language (`navigator.language` starting with `vi` → VI, otherwise EN). The pill is mounted on `/menu` and `/menu-preview` (`IMP-12` Phase 5 cut it over to the live route); `/menu-v0` carries no toggle.
 - **Sticky filter bar** below the control bar: 6 compact category tabs (`All`, `Signatures`, `Zero Alcohol`, `Cocktails`, `Beers`, `Snacks`) — English in both languages (`Signature` shows as `Signatures`) — in a clean 3×2 grid on mobile screens (6-across on desktop) with zero horizontal drag. Drink filters feature dual triggers:
   - **`Taste ▾`**: opens a 2-column drawer of 6 taste moods (`★ Staff Favorites`, `Refreshing`, `Spirit-Forward`, `Sour & Tart`, `Sweet & Fruity`, `Savory & Spiced`).
   - **`Spirit ▾`**: opens a 2-column drawer of 6 base spirits (`Whiskey`, `Gin`, `Rum`, `Vodka`, `Tequila`, `Mixed Spirits`). Visible when viewing `All` or `Cocktails`; auto-clears when switching to `Zero Alcohol`, `Signature`, `Mixed Beers`, or `Snacks`.
@@ -178,11 +178,11 @@ All three routes share the exact same modern dive-bar menu UX:
 | Aspect | `/menu` (Live) | `/menu-preview` (Staging) | `/menu-v0` (Archive) |
 |---|---|---|---|
 | **Data source** | Baserow `recipes` (`1258954`), `active` + `unavailable` only | Baserow `recipes` + complete `testing` rows | `src/content/menu/*.yaml` |
-| **Item count** | 44 canonical | 64 (44 canonical + 20 testing) | 47 YAML items |
+| **Item count** | 46 canonical | 65 (46 canonical + 19 testing) | 47 YAML items |
 | **SEO / indexing** | Indexed, in `sitemap-0.xml`, linked in Nav | `noindex, nofollow`, excluded from sitemap, unlinked | `noindex, nofollow`, excluded from sitemap, unlinked |
 | **Purpose** | What real bar guests see right now | Review new drinks + soak-test Baserow/Zalo before promotion | Compare or restore the pre-Baserow lineup |
 | **Featured & Specials carousel** | Shown above the list in the `All` view | Shown above the list in the `All` view | Not shown |
-| **EN \| VI language pill** | Not mounted (staging rule) | Floating `[ EN \| VI ]` pill bottom-right | Not mounted |
+| **EN \| VI language pill** | Floating `[ EN \| VI ]` pill bottom-right | Floating `[ EN \| VI ]` pill bottom-right | Not mounted |
 
 - The same validation rules apply on every route: a bad price, unknown category, or duplicate order inside a category fails the build with the drink's name.
 - `/menu` shows only rows with `status` = `active` / `unavailable`; `planning` / `retired` never render, and `testing` is excluded.

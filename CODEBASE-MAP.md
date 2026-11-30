@@ -26,7 +26,7 @@ src/
 │   ├── BrandNameWord.astro → Reusable branded "impurrfect" word
 │   ├── preview/            → Shared interactive menu UX (theme toggle, sticky filters, featured spotlight, collapsible cards)
 │   │   ├── PreviewThemeToggle.astro
-│   │   ├── PreviewLanguageToggle.astro → Floating `[ EN | VI ]` pill, /menu-preview only (IMP-12)
+│   │   ├── PreviewLanguageToggle.astro → Floating `[ EN | VI ]` pill, /menu + /menu-preview (IMP-12)
 │   │   ├── PreviewFilterBar.astro
 │   │   ├── PreviewFeaturedSection.astro → Featured & Specials spotlight carousel (Baserow `featured_tag`)
 │   │   ├── PreviewMenuCategory.astro
@@ -89,7 +89,7 @@ scripts/
 | Menu collapsible drink card + thumbnail column | `src/components/preview/PreviewMenuItem.astro` — ingredients/tags/unavailable collapsed, story description in drawer with `.pv-story` styling; promo badge (`.pv-promo-badge`) and struck-through price (`.pv-price-was`) when `featuredTag` / `promoPrice` are set |
 | Featured & Specials spotlight carousel (image-on-top swipe cards) | `src/components/preview/PreviewFeaturedSection.astro` + carousel styles in `src/styles/menu-preview.css` (`.pv-featured-*`). Hidden whenever any category/taste/spirit filter is active |
 | Menu 2-segment theme switch (`🌙 Dark \| ☀️ Light`) | `src/components/preview/PreviewThemeToggle.astro` |
-| Floating `[ EN \| VI ]` language pill (`/menu-preview` only) | `src/components/preview/PreviewLanguageToggle.astro` + `.pv-lang-*` in `src/styles/menu-preview.css`; state in `src/preview-menu.ts` (`lang`, `setLang`, `isVie`, `detectLang`) |
+| Floating `[ EN \| VI ]` language pill (`/menu` + `/menu-preview`) | `src/components/preview/PreviewLanguageToggle.astro` + `.pv-lang-*` in `src/styles/menu-preview.css`; state in `src/preview-menu.ts` (`lang`, `setLang`, `isVie`, `detectLang`); enabled per route by `data-lang-toggle="true"` on the `menu-preview` root |
 | Vietnamese UI copy / flavor-tag translations | `src/data/menu-i18n-vie.ts`; category headings in `src/data/categories.ts` (`nameVie`, `descriptionVie`, which mirror the English strings — categories, spirit subcategories, the tab labels and `★ Staff Favorites` stay English in VI) |
 | Image viewer (zoom, drag-dismiss) | `src/components/lightbox/ImageViewer.astro` — singleton, mounted in MainLayout |
 | CTA button styling | Any `a` with `class="bg-gold ..."` |
@@ -124,8 +124,8 @@ scripts/
 |---|---|
 | Draft a new drink (bones, not live) | Create it in Baserow with `status = testing`; it appears on `/menu-preview` once its web fields are complete |
 | Add / edit a live drink | Edit the Baserow `recipes` row (`1258954`) — `/menu` and `/menu-preview` ignore YAML |
-| Change what `/menu` shows | Baserow rows with `status = active` / `unavailable` (44 canonical items) |
-| Change what `/menu-preview` shows | The same rows **plus** complete `status = testing` rows (64 items); incomplete testing rows are skipped |
+| Change what `/menu` shows | Baserow rows with `status = active` / `unavailable` (46 canonical items) |
+| Change what `/menu-preview` shows | The same rows **plus** complete `status = testing` rows (65 items); incomplete testing rows are skipped |
 | Add a web image key / description / tags / ingredients | Baserow `web_image`, `web_description`, `flavor_tags`, `web_ingredients` on the recipe row. All are required for a testing row to render |
 | Add Vietnamese copy (EN \| VI toggle) | Baserow `web_description_vie` + `web_ingredients_vie` on the recipe row; flavor tags and filter chrome in `src/data/menu-i18n-vie.ts`; mood labels in `src/data/menu-moods.ts`. Category headings and spirit subcategory headings deliberately stay English (`nameVie` / `descriptionVie` mirror the English strings; `menuSubcategoriesVie` maps each key to itself). Blank VI copy falls back to English per item |
 | Reorder drinks within a category | Change `menu_order` in Baserow (whole number, unique per category) |
@@ -183,14 +183,14 @@ Baserow `recipe_ingredients` ┘
             │
             ▼
   createBaserowMenuLoader({ includeTesting: false })
-            │  active + unavailable only (44 canonical)
+            │  active + unavailable only (46 canonical)
             ▼
      `menuBaserow` collection ──► menu/index.astro (indexed)
             │
             └─ same cached fetch, separate selection
             ▼
   createBaserowMenuLoader({ includeTesting: true })
-            │  active + unavailable + complete testing (64)
+            │  active + unavailable + complete testing (65)
             ▼
   `menuBaserowPreview` collection ──► menu-preview/index.astro (noindex)
 
