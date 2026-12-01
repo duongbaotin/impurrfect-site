@@ -537,11 +537,405 @@
     body.lang-en p[data-lang="en"],
     body.lang-en span[data-lang="en"] { display: revert; }
 
+    /* ============================================================= */
+    /* LIVE DASHBOARD (IMP-19) — live Google Sheet sync via n8n       */
+    /* ============================================================= */
+    .live-block { margin-bottom: 28px; }
+
+    .live-h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+    }
+
+    .live-status-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    .status-badge.live {
+      border-color: rgba(59, 155, 110, 0.45);
+      background: var(--emerald-bg);
+      color: #5CD69C;
+    }
+
+    .status-badge.offline {
+      border-color: rgba(217, 155, 56, 0.45);
+      background: var(--amber-bg);
+      color: #F2B95E;
+    }
+
+    .status-badge.live .status-dot {
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+
+    .status-dot {
+      font-size: 0.6rem;
+      line-height: 1;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .cache-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--copper);
+      color: var(--text-cream);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-refresh:hover { background: var(--copper-light); }
+    .btn-refresh:disabled { opacity: 0.65; cursor: progress; }
+
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(246, 243, 239, 0.35);
+      border-top-color: var(--text-cream);
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .kpi-value.lg { font-size: 1.7rem; line-height: 1.2; }
+    .kpi-value.copper { color: var(--copper-light); }
+    .kpi-value.green  { color: #5CD69C; }
+    .kpi-value.amber  { color: #F2B95E; }
+    .kpi-value.red    { color: #F07B75; }
+
+    .gauge-track {
+      width: 100%;
+      height: 9px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 10px 0 8px;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .gauge-fill.green { background: linear-gradient(90deg, #2F7F58, var(--emerald)); }
+    .gauge-fill.amber { background: linear-gradient(90deg, #A9762A, var(--amber)); }
+    .gauge-fill.red   { background: linear-gradient(90deg, #A03F3A, var(--crimson)); }
+
+    .float-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .float-meta b { color: var(--text-cream); }
+
+    .transfer-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      border-left: 3px solid var(--copper);
+      margin-bottom: 10px;
+    }
+
+    .transfer-item.zero { border-left-color: var(--text-dim); }
+    .transfer-main { flex: 1 1 250px; min-width: 0; }
+    .transfer-recipient { font-weight: 700; font-size: 0.92rem; }
+
+    .transfer-breakdown {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .transfer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .transfer-amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--copper-light);
+      white-space: nowrap;
+    }
+
+    .transfer-total {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--copper);
+      background: var(--copper-glow);
+    }
+
+    .copy-mini {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .copy-mini:hover { color: var(--text-cream); border-color: var(--copper-light); }
+    .copy-mini.done { color: #5CD69C; border-color: rgba(59, 155, 110, 0.5); }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 12px 0 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), var(--amber), var(--emerald));
+      transition: width 0.5s ease;
+    }
+
+    .progress-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .mini-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mini-kpi {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .mini-kpi .lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .mini-kpi .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .split-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .split-chip {
+      flex: 1 1 150px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .split-chip b {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      margin-top: 3px;
+      color: var(--text-cream);
+    }
+
+    .live-table td.num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-empty {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 18px 4px;
+    }
+
+    /* PIN gate ("Bar Safe / Két Quán") */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-card);
+      border: 1px solid var(--copper);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .pin-icon { font-size: 1.9rem; margin-bottom: 6px; }
+
+    .pin-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.16rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .pin-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 0.55em;
+      text-indent: 0.55em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      padding: 12px 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-cream);
+    }
+
+    .pin-input:focus { outline: none; border-color: var(--copper-light); }
+
+    .pin-submit {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--copper);
+      color: var(--text-cream);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pin-submit:hover { background: var(--copper-light); }
+    .pin-submit:disabled { opacity: 0.6; cursor: progress; }
+
+    .pin-error {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #F07B75;
+    }
+
+    .pin-foot {
+      margin-top: 14px;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
     @media (max-width: 768px) {
       .grid-2, .grid-3, .grid-4 {
         grid-template-columns: 1fr;
       }
       .hero h1 { font-size: 1.35rem; }
+      .live-status-bar { padding: 10px 12px; }
+      .btn-refresh { flex: 1 1 100%; justify-content: center; }
+      .kpi-value.lg { font-size: 1.5rem; }
     }
   </style>
 </head>
@@ -556,20 +950,24 @@
         <span class="brand-sub" data-lang="en">Financial & Operating Blueprint</span>
       </div>
       <div class="nav-controls">
-        <button class="nav-pill" id="tab-btn-guide" onclick="switchPageView('guide')" style="border-color:var(--copper-light);color:var(--text-cream);">
-          <span data-lang="vi">📖 Sổ Tay Dễ Hiểu</span>
-          <span data-lang="en">📖 Simple Guidebook</span>
+        <button class="nav-pill active" id="tab-btn-live" onclick="switchPageView('live')">
+          <span data-lang="vi">📊 Bảng Điều Khiển Sống</span>
+          <span data-lang="en">📊 Live Dashboard</span>
         </button>
-        <button class="nav-pill" id="tab-btn-dash" onclick="switchPageView('dash')">
-          <span data-lang="vi">📊 Số Liệu & Công Cụ</span>
-          <span data-lang="en">📊 Dashboard & Tools</span>
+        <button class="nav-pill" id="tab-btn-guide" onclick="switchPageView('guide')">
+          <span data-lang="vi">📖 Sổ Tay Vận Hành</span>
+          <span data-lang="en">📖 Guidebook</span>
         </button>
-        <button class="nav-pill active" id="tab-btn-all" onclick="switchPageView('all')">
-          <span data-lang="vi">📑 Xem Tất Cả</span>
-          <span data-lang="en">📑 View All</span>
+        <button class="nav-pill" id="tab-btn-tools" onclick="switchPageView('tools')">
+          <span data-lang="vi">🎛️ Bộ Mô Phỏng &amp; Dự Phóng</span>
+          <span data-lang="en">🎛️ Simulators</span>
         </button>
-        <a href="#sec-action" class="nav-pill" onclick="switchPageView('all')" data-lang="vi">⚡ Việc Cần Làm</a>
-        <a href="#sec-action" class="nav-pill" onclick="switchPageView('all')" data-lang="en">⚡ Action Plan</a>
+        <a href="#sec-action" class="nav-pill" onclick="switchPageView('tools')" data-lang="vi">⚡ Việc Cần Làm</a>
+        <a href="#sec-action" class="nav-pill" onclick="switchPageView('tools')" data-lang="en">⚡ Action Plan</a>
+        <button class="nav-pill" id="lock-btn" onclick="lockPin()">
+          <span data-lang="vi">🔒 Khóa / Đổi PIN</span>
+          <span data-lang="en">🔒 Lock / Change PIN</span>
+        </button>
         <div class="lang-toggle">
           <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
           <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
@@ -602,9 +1000,86 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- SUB-PAGE: SIMPLE GUIDEBOOK (HOW IT WORKED VS HOW IT WILL WORK)    -->
+    <!-- VIEW 1: LIVE DASHBOARD — LIVE GOOGLE SHEET SYNC (IMP-19)           -->
     <!-- ================================================================= -->
-    <div id="view-guidebook">
+    <div id="view-live">
+      <section class="section" id="sec-live">
+        <div class="section-header">
+          <div>
+            <span class="section-num" data-lang="vi">📊 Bảng Điều Khiển Sống · Đồng Bộ Trực Tiếp Từ Google Sheet</span>
+            <span class="section-num" data-lang="en">📊 Live Dashboard · Direct Google Sheet Sync</span>
+            <h2 class="section-title" id="live-headline">—</h2>
+          </div>
+          <span class="section-tag mono" id="live-month-tag">—</span>
+        </div>
+
+        <!-- Status & Control Bar -->
+        <div class="live-status-bar">
+          <div class="live-status-left">
+            <span class="status-badge offline" id="live-status-badge">
+              <span class="status-dot">●</span><span id="live-status-text">…</span>
+            </span>
+            <span class="cache-tag" id="live-cache-tag">—</span>
+            <span class="cache-tag" id="live-cache-age">—</span>
+          </div>
+          <button class="btn-refresh" id="live-refresh-btn" onclick="refreshLive()">
+            <span id="live-refresh-icon">🔄</span>
+            <span id="live-refresh-label">Làm mới</span>
+          </button>
+        </div>
+
+        <!-- 4 Hero KPI Cards -->
+        <div class="live-block">
+          <h3 class="live-h3">
+            <span data-lang="vi">💵 4 Chỉ Số Chính Của Tháng Đang Chốt</span>
+            <span data-lang="en">💵 4 Headline KPIs (Active Month)</span>
+          </h3>
+          <div class="grid-4" id="live-kpis"></div>
+        </div>
+
+        <!-- Revolving Working Capital Floats -->
+        <div class="live-block">
+          <h3 class="live-h3">
+            <span data-lang="vi">🔄 Quỹ Vốn Lưu Động 10M &amp; Két Quán (Số Dư Thực Tế)</span>
+            <span data-lang="en">🔄 10M Revolving Working Capital &amp; Bar Cash Box (Live)</span>
+          </h3>
+          <div class="card" id="live-liquidity" style="margin-bottom:14px;"></div>
+          <div class="grid-4" id="live-floats"></div>
+        </div>
+
+        <!-- Tonight Transfers -->
+        <div class="live-block">
+          <h3 class="live-h3">
+            <span data-lang="vi">🏦 Lệnh Chuyển Khoản Đêm Nay</span>
+            <span data-lang="en">🏦 Tonight's Settlement Transfers</span>
+          </h3>
+          <div class="card" id="live-transfers"></div>
+        </div>
+
+        <!-- Reserve & Debt Paydown -->
+        <div class="live-block">
+          <h3 class="live-h3">
+            <span data-lang="vi">🪙 Hũ Tái Đầu Tư 20% &amp; Tiến Độ Trả Nợ Gốc</span>
+            <span data-lang="en">🪙 20% Reinvestment Reserve &amp; Legacy Debt Paydown</span>
+          </h3>
+          <div class="card" id="live-reserve"></div>
+        </div>
+
+        <!-- Monthly Close History -->
+        <div class="live-block">
+          <h3 class="live-h3">
+            <span data-lang="vi">📚 Lịch Sử Chốt Sổ Các Tháng (Thác 6 Bước Chuẩn Hoá)</span>
+            <span data-lang="en">📚 Monthly Close History (Standardized 6-Step Waterfall)</span>
+          </h3>
+          <div class="card" id="live-history"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 2: SIMPLE GUIDEBOOK (HOW IT WORKED VS HOW IT WILL WORK)    -->
+    <!-- ================================================================= -->
+    <div id="view-guidebook" style="display:none;">
       <section class="section" id="sec-guide">
         <div class="section-header">
           <div>
@@ -809,7 +1284,7 @@
       </section>
     </div>
 
-    <div id="view-dashboard">
+    <div id="view-tools" style="display:none;">
     <!-- ================================================================= -->
     <!-- SECTION 0: REAL-WORLD ACTIONABLE EXECUTION PLAN (WHAT TO DO NOW)  -->
     <!-- ================================================================= -->
@@ -908,10 +1383,10 @@
             </div>
           </div>
           <div style="font-size:0.78rem;color:var(--text-muted);margin-top:10px;" data-lang="vi">
-            💡 <b>Mẹo quản lý 3M cá nhân không lẫn tiền túi:</b> Mỗi người (Liên, Hạ, Tín) tạo 1 <b>Hũ / Túi phụ</b> trên app ngân hàng cá nhân (VD: Timo Goal Save, Vietcombank/Techcombank, hoặc Túi Thần Tài) tên <code>"Quỹ Mua Hàng Impurrfect 3M"</code>. Mua đồ cho quán thì rút từ hũ này + nhắn Zalo. Khi hũ còn <code>&lt; 1,000,000 ₫</code> thì báo TK Quán bắn bù về đúng <code>3,000,000 ₫</code>.
+            💡 <b>Mẹo quản lý 3M cá nhân không lẫn tiền túi:</b> Mỗi người (Liên, Hạ, Tín) tạo 1 <b>Hũ / Túi phụ</b> trên app ngân hàng cá nhân (VD: Timo Goal Save, Vietcombank/Techcombank, hoặc Túi Thần Tài) tên <code>"Quỹ Mua Hàng impurrfect 3M"</code>. Mua đồ cho quán thì rút từ hũ này + nhắn Zalo. Khi hũ còn <code>&lt; 1,000,000 ₫</code> thì báo TK Quán bắn bù về đúng <code>3,000,000 ₫</code>.
           </div>
           <div style="font-size:0.78rem;color:var(--text-muted);margin-top:10px;" data-lang="en">
-            💡 <b>Zero-Friction Tip for Founders:</b> Each custodian (Liên, Hạ, Tín) creates a separate sub-pot/pocket in their banking app named <code>"Impurrfect 3M Float"</code> so bar money never mixes with personal cash.
+            💡 <b>Zero-Friction Tip for Founders:</b> Each custodian (Liên, Hạ, Tín) creates a separate sub-pot/pocket in their banking app named <code>"impurrfect 3M Float"</code> so bar money never mixes with personal cash.
           </div>
         </div>
       </div>
@@ -1763,33 +2238,599 @@
 
   </main>
 
+  <!-- PIN GATE ("Bar Safe / Két Quán") -->
+  <div class="pin-overlay" id="pin-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="pin-card">
+      <div class="pin-icon">🔐</div>
+      <div class="pin-title" id="pin-title">
+        <span data-lang="vi">Két Quán · Nhập Mã PIN</span>
+        <span data-lang="en">Bar Safe · Enter PIN</span>
+      </div>
+      <p class="pin-desc" data-lang="vi">Bảng điều khiển tài chính nội bộ của <span class="brand-word">im<i>purr</i>fect</span>. Nhập mã 4 chữ số để xem dòng tiền thực tế.</p>
+      <p class="pin-desc" data-lang="en"><span class="brand-word">im<i>purr</i>fect</span> internal finance dashboard. Enter the 4-digit code to view live cash flows.</p>
+      <input class="pin-input" id="pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" oninput="onPinInput(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPin();}" />
+      <button class="pin-submit" id="pin-submit" onclick="submitPin()"><span id="pin-submit-label">Mở Khoá</span></button>
+      <div class="pin-error" id="pin-error"></div>
+      <div class="pin-foot" data-lang="vi">Mã PIN chỉ lưu trên thiết bị này. Bấm “🔒 Khóa / Đổi PIN” trên thanh trên để khoá lại.</div>
+      <div class="pin-foot" data-lang="en">The PIN is stored on this device only. Tap “🔒 Lock / Change PIN” in the top bar to lock again.</div>
+    </div>
+  </div>
+
   <script>
     let currentLang = 'vi';
     let currentSurplusMode = 'B';
 
     function switchPageView(view) {
+      const liveEl = document.getElementById('view-live');
       const guideEl = document.getElementById('view-guidebook');
-      const dashEl = document.getElementById('view-dashboard');
-      document.getElementById('tab-btn-guide').classList.toggle('active', view === 'guide');
-      document.getElementById('tab-btn-dash').classList.toggle('active', view === 'dash');
-      document.getElementById('tab-btn-all').classList.toggle('active', view === 'all');
+      const toolsEl = document.getElementById('view-tools');
 
-      if (view === 'guide') {
-        guideEl.style.display = 'block';
-        dashEl.style.display = 'none';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (view === 'dash') {
-        guideEl.style.display = 'none';
-        dashEl.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        guideEl.style.display = 'block';
-        dashEl.style.display = 'block';
-      }
+      liveEl.style.display  = view === 'live'  ? 'block' : 'none';
+      guideEl.style.display = view === 'guide' ? 'block' : 'none';
+      toolsEl.style.display = view === 'tools' ? 'block' : 'none';
+
+      ['live', 'guide', 'tools'].forEach(k => {
+        const btn = document.getElementById('tab-btn-' + k);
+        if (btn) btn.classList.toggle('active', k === view);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function fmt(n) {
       return Math.round(n).toLocaleString('en-US') + ' ₫';
+    }
+
+    /* ===================================================================
+       LIVE DASHBOARD ENGINE (IMP-19)
+       Source: n8n webhook -> Google Sheet "P&L - Impurrfect"
+       Auth: x-ops-pin header (PIN stored in localStorage)
+       =================================================================== */
+    const OPS_API_URL = 'https://n8n-zalo.meowracle.space/webhook/ops-finance-data';
+    const OPS_PIN_KEY = 'impurrfect_ops_pin';
+    const OPS_CACHE_KEY = 'impurrfect_ops_cache';
+    const OPS_WORKING_CAPITAL = 10000000;
+    const OPS_FLOAT_WARN = 1000000;
+
+    const OPS_FALLBACK = {
+      "updatedAt": "2026-12-01T06:24:28.469Z",
+      "reportingMonth": "Tháng 11/2026",
+      "cached": true,
+      "stale": false,
+      "cacheAgeMs": 43527,
+      "pnl": {
+        "posSales": 35411800,
+        "actualRevenue": 34869332,
+        "actualRevenuePct": "98%",
+        "catFund": 1743467,
+        "rentUtilities": 6000000,
+        "cogsOpex": 14832000,
+        "totalOpex": 20832000,
+        "netProfit": 12293865,
+        "marginPct": "35%"
+      },
+      "reserveAndDebt": {
+        "reserveThisMonth": 2458773,
+        "reserveAvailable": 1099702,
+        "initialDebt": -28288304,
+        "debtRepaid": 13861410,
+        "debtRemaining": -14426894,
+        "debtRepaidPct": "49%",
+        "debtForecastAfterMonth": -4591802
+      },
+      "tonightTransfers": [
+        { "recipient": "Chị Liên (Hưng & Liên)", "amount": 15145013, "breakdown": "Mặt bằng 6M + Quỹ Mèo 5% + 50% Lời", "instruction": "Chuyển STK Chị Liên" },
+        { "recipient": "Nhật Hạ", "amount": 4898773, "breakdown": "Bù Float 2.826M trừ Bill bạn 386k + 25% Lời", "instruction": "Chuyển STK Nhật Hạ" },
+        { "recipient": "Bảo Tín", "amount": 6687773, "breakdown": "Bù Float 2.951M + Hoàn tiền túi 1.278M + 25% Lời", "instruction": "Chuyển STK Bảo Tín" },
+        { "recipient": "Nạp tiền mặt Két Quán", "amount": 0, "breakdown": "Tiền mặt doanh thu nạp bù về 1M", "instruction": "Bỏ tiền mặt vào Két Box 2" }
+      ],
+      "totalTonightOutflow": 26731559,
+      "floats": [
+        { "custodian": "Chị Liên", "base": 3000000, "remaining": 93000, "spent": 2907000, "alert": "🔴 Cần bù 2.907.000 ₫" },
+        { "custodian": "Nhật Hạ", "base": 3000000, "remaining": 174000, "spent": 2826000, "alert": "🔴 Cần bù 2.826.000 ₫" },
+        { "custodian": "Bảo Tín", "base": 3000000, "remaining": 49000, "spent": 2951000, "alert": "🔴 Cần bù 2.951.000 ₫" },
+        { "custodian": "Két Quán (Box 2)", "base": 1000000, "remaining": 0, "spent": 0, "alert": "🔴 Tiền mặt két thấp, cần nạp bù" }
+      ],
+      "totalLiquidity": 316000,
+      "monthlyHistory": [
+        { "month": "2026-09", "posSales": 17267500, "actualRevenue": 17918318, "catFund": 895916, "totalOpex": 7559800, "netProfit": 9462602, "reserveAmount": 0, "distributableProfit": 9462602, "payouts": { "hungLien": 4731300, "ha": 2365651, "tin": 2365651 }, "status": "Settled", "notes": "Chốt sổ lịch sử Tháng 9/2026 (100% chia lợi nhuận, chưa có Quỹ 10M)" },
+        { "month": "2026-10", "posSales": 33358800, "actualRevenue": 32980011, "catFund": 1649001, "totalOpex": 15832500, "netProfit": 15498510, "reserveAmount": 1099702, "distributableProfit": 4398808, "payouts": { "hungLien": 2199404, "ha": 1099702, "tin": 1099702 }, "status": "Settled", "notes": "Chốt sổ Tháng 10/2026 (Khởi tạo Quỹ 10M, trích 20% Tái Đầu Tư PA B, trả nợ gốc 80%)" },
+        { "month": "2026-11", "posSales": 35411800, "actualRevenue": 34869332, "catFund": 1743467, "totalOpex": 20832000, "netProfit": 12293865, "reserveAmount": 2458773, "distributableProfit": 9835092, "payouts": { "hungLien": 4917546, "ha": 2458773, "tin": 2458773 }, "status": "Draft", "notes": "Đang chốt sổ Tháng 11/2026" }
+      ]
+    };
+
+    let liveData = null;
+    let liveSource = 'fallback'; // 'live' | 'cache' | 'fallback'
+    let liveStamp = null;
+    let liveRefreshing = false;
+    let liveCopyTexts = [];
+    let pinBusy = false;
+
+    function opsStorageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function opsStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function opsStorageDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+    function getOpsPin() {
+      const p = opsStorageGet(OPS_PIN_KEY);
+      return /^\d{4}$/.test(p || '') ? p : '';
+    }
+
+    function pctNum(v, dflt) {
+      const n = parseFloat(String(v == null ? '' : v).replace('%', ''));
+      return isNaN(n) ? dflt : n;
+    }
+
+    function fmtClock(d) {
+      if (!d) return '—';
+      const dt = d instanceof Date ? d : new Date(d);
+      if (isNaN(dt.getTime())) return '—';
+      return dt.toLocaleTimeString(currentLang === 'vi' ? 'vi-VN' : 'en-GB', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+    }
+
+    function renderLive() {
+      if (!liveData) return;
+      const vi = currentLang === 'vi';
+      const head = document.getElementById('live-headline');
+      if (head) head.textContent = (vi ? 'Vị Thế Tiền Mặt Thực Tế — ' : 'Live Cash Position — ') + (liveData.reportingMonth || '');
+      const tag = document.getElementById('live-month-tag');
+      if (tag) tag.textContent = liveData.reportingMonth || '—';
+      renderLiveStatus();
+      renderLiveKPIs();
+      renderLiveLiquidity();
+      renderLiveFloats();
+      renderLiveTransfers();
+      renderLiveReserve();
+      renderLiveHistory();
+    }
+
+    function renderLiveStatus() {
+      const badge = document.getElementById('live-status-badge');
+      const text = document.getElementById('live-status-text');
+      const cacheTag = document.getElementById('live-cache-tag');
+      const ageTag = document.getElementById('live-cache-age');
+      const btn = document.getElementById('live-refresh-btn');
+      const icon = document.getElementById('live-refresh-icon');
+      const label = document.getElementById('live-refresh-label');
+      if (!badge) return;
+      const vi = currentLang === 'vi';
+      const isLive = liveSource === 'live';
+      const clock = fmtClock(liveStamp);
+
+      badge.className = 'status-badge ' + (isLive ? 'live' : 'offline');
+      if (text) {
+        text.textContent = isLive
+          ? (vi ? 'Trực tiếp (Cập nhật ' + clock + ')' : 'Live (updated ' + clock + ')')
+          : (vi ? 'Ngoại tuyến (Bản lưu ' + clock + ')' : 'Offline (cached ' + clock + ')');
+      }
+
+      if (cacheTag) {
+        if (isLive) {
+          cacheTag.textContent = (liveData && liveData.cached) ? '⚡ Cache 60s' : '🌐 Live';
+        } else {
+          cacheTag.textContent = liveSource === 'cache'
+            ? (vi ? '📦 Bản lưu localStorage' : '📦 localStorage cache')
+            : (vi ? '📄 Bản lưu tĩnh' : '📄 Static snapshot');
+        }
+      }
+
+      if (ageTag) {
+        const age = liveData && liveData.cacheAgeMs;
+        ageTag.style.display = (!isLive || age == null) ? 'none' : 'inline-block';
+        ageTag.textContent = (age == null) ? '' : '⏱ ' + Math.round(age / 1000) + 's';
+      }
+
+      if (btn && icon && label) {
+        if (liveRefreshing) {
+          icon.innerHTML = '<span class="spinner"></span>';
+          btn.disabled = true;
+          label.textContent = vi ? 'Đang tải…' : 'Refreshing…';
+        } else {
+          icon.textContent = '🔄';
+          btn.disabled = false;
+          label.textContent = vi ? 'Làm mới' : 'Refresh';
+        }
+      }
+    }
+
+    function renderLiveKPIs() {
+      const el = document.getElementById('live-kpis');
+      if (!el) return;
+      const vi = currentLang === 'vi';
+      const p = liveData.pnl || {};
+      const rd = liveData.reserveAndDebt || {};
+      const opexPct = p.actualRevenue ? Math.round((p.totalOpex / p.actualRevenue) * 100) : 0;
+
+      const cards = [
+        {
+          label: vi ? 'Doanh Thu Thực' : 'Actual Revenue',
+          value: fmt(p.actualRevenue || 0),
+          cls: 'copper', pill: 'green', badge: p.actualRevenuePct || '—',
+          sub: 'POS: ' + fmt(p.posSales || 0) + ' · ' + (vi ? 'Quỹ Mèo 5%: ' : 'Cat Fund 5%: ') + fmt(p.catFund || 0)
+        },
+        {
+          label: vi ? 'Tổng Chi Phí Hoạt Động' : 'Total Operating Cost',
+          value: fmt(p.totalOpex || 0),
+          cls: 'amber', pill: 'amber', badge: opexPct + '% ' + (vi ? 'DT' : 'Rev'),
+          sub: (vi ? 'Mặt bằng + Điện nước: ' : 'Rent + Utilities: ') + fmt(p.rentUtilities || 0) + ' · COGS: ' + fmt(p.cogsOpex || 0)
+        },
+        {
+          label: vi ? 'Lợi Nhuận Ròng Hoạt Động' : 'Net Operating Profit',
+          value: fmt(p.netProfit || 0),
+          cls: 'green', pill: 'green', badge: (p.marginPct || '—') + ' ' + (vi ? 'Biên' : 'Margin'),
+          sub: (vi ? 'Hũ 20%: ' : 'Reserve 20%: ') + fmt(rd.reserveThisMonth || 0) + ' · ' + (vi ? 'Chia lời/Trả nợ: ' : 'Distributable: ') + fmt((p.netProfit || 0) - (rd.reserveThisMonth || 0))
+        },
+        {
+          label: vi ? 'Nợ Gốc Còn Lại' : 'Legacy Debt Remaining',
+          value: fmt(rd.debtRemaining || 0),
+          cls: 'red', pill: 'amber', badge: (rd.debtRepaidPct || '—') + ' ' + (vi ? 'đã trả' : 'repaid'),
+          sub: (vi ? 'Đã trả: ' : 'Repaid: ') + fmt(rd.debtRepaid || 0) + ' / ' + fmt(Math.abs(rd.initialDebt || 0))
+        }
+      ];
+
+      el.innerHTML = cards.map(c => `
+        <div class="card">
+          <div class="kpi-label"><span>${c.label}</span><span class="pill-status pill-${c.pill}">${c.badge}</span></div>
+          <div class="kpi-value lg ${c.cls}">${c.value}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>`).join('');
+    }
+
+    function renderLiveLiquidity() {
+      const el = document.getElementById('live-liquidity');
+      if (!el) return;
+      const vi = currentLang === 'vi';
+      const liq = Number(liveData.totalLiquidity || 0);
+      const pct = Math.max(0, Math.min(100, (liq / OPS_WORKING_CAPITAL) * 100));
+      const level = pct < 10 ? 'red' : (pct < 40 ? 'amber' : 'green');
+      const pill = level === 'green' ? 'green' : (level === 'amber' ? 'amber' : 'red');
+      const warn = level === 'red'
+        ? (vi ? '🔴 Thanh khoản dưới 10% quỹ 10M — cần nạp bù ngay trước đêm chốt.' : '🔴 Liquidity under 10% of the 10M fund — top up before settlement night.')
+        : level === 'amber'
+          ? (vi ? '🟡 Thanh khoản đang mỏng — theo dõi sát các quỹ ứng.' : '🟡 Liquidity is thin — keep a close eye on founder floats.')
+          : (vi ? '🟢 Thanh khoản khoẻ, đủ tiền mặt vận hành.' : '🟢 Liquidity healthy, enough cash to operate.');
+
+      el.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;">
+          <div>
+            <div class="kpi-label" style="margin-bottom:4px;">${vi ? 'Tổng Thanh Khoản Khả Dụng (4 Quỹ)' : 'Total Available Liquidity (4 buckets)'}</div>
+            <div class="kpi-value" style="margin-bottom:0;">${fmt(liq)} <span style="font-size:0.9rem;color:var(--text-muted);font-weight:500;">/ ${fmt(OPS_WORKING_CAPITAL)}</span></div>
+          </div>
+          <span class="pill-status pill-${pill}">${pct.toFixed(1)}% ${vi ? 'còn lại' : 'remaining'}</span>
+        </div>
+        <div class="gauge-track" style="height:14px;margin:14px 0 10px;"><div class="gauge-fill ${level}" style="width:${Math.max(pct, 1.5)}%"></div></div>
+        <p class="kpi-sub" style="margin:0;">${warn}</p>`;
+    }
+
+    function renderLiveFloats() {
+      const el = document.getElementById('live-floats');
+      if (!el) return;
+      const vi = currentLang === 'vi';
+      const floats = Array.isArray(liveData.floats) ? liveData.floats : [];
+      if (!floats.length) {
+        el.innerHTML = '<div class="live-empty">' + (vi ? 'Chưa có dữ liệu quỹ ứng.' : 'No float data yet.') + '</div>';
+        return;
+      }
+      el.innerHTML = floats.map(f => {
+        const base = Number(f.base || 0);
+        const remaining = Number(f.remaining || 0);
+        const spent = Number(f.spent || 0);
+        const ratio = base > 0 ? Math.max(0, Math.min(100, (remaining / base) * 100)) : 0;
+        const low = remaining < OPS_FLOAT_WARN;
+        const level = low ? 'red' : (ratio < 60 ? 'amber' : 'green');
+        const color = low ? 'var(--crimson)' : 'var(--emerald)';
+        const topup = Math.max(0, base - remaining);
+        const alertTxt = low
+          ? ('🔴 ' + (vi ? 'Cần bù ' : 'Top up ') + fmt(topup))
+          : (vi ? '🟢 An toàn' : '🟢 Safe');
+        return `
+        <div class="card" style="border-left:4px solid ${color};">
+          <div class="kpi-label"><span>${f.custodian || '—'}</span><span class="pill-status pill-${low ? 'red' : 'green'}">${low ? (vi ? 'Cần bù' : 'Top up') : (vi ? 'An toàn' : 'Safe')}</span></div>
+          <div class="kpi-value" style="font-size:1.22rem;color:${color};">${fmt(remaining)}</div>
+          <div class="gauge-track"><div class="gauge-fill ${level}" style="width:${Math.max(ratio, 1.5)}%"></div></div>
+          <div class="float-meta"><span>${vi ? 'Hạn mức' : 'Base'} <b>${fmt(base)}</b></span><span>${vi ? 'Đã chi' : 'Spent'} <b>${fmt(spent)}</b></span></div>
+          <div style="margin-top:9px;font-size:0.78rem;color:${low ? '#F07B75' : '#5CD69C'};">${alertTxt}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderLiveTransfers() {
+      const el = document.getElementById('live-transfers');
+      if (!el) return;
+      const vi = currentLang === 'vi';
+      const items = Array.isArray(liveData.tonightTransfers) ? liveData.tonightTransfers : [];
+      liveCopyTexts = [];
+      const rows = items.map(t => {
+        const amount = Number(t.amount || 0);
+        const idx = liveCopyTexts.length;
+        liveCopyTexts.push((t.recipient || '') + ': ' + fmt(amount) + ' — ' + (t.instruction || ''));
+        return `
+        <div class="transfer-item ${amount === 0 ? 'zero' : ''}">
+          <div class="transfer-main">
+            <div class="transfer-recipient">${t.recipient || '—'}</div>
+            <div class="transfer-breakdown">${t.breakdown || ''}</div>
+            <div class="transfer-breakdown" style="color:var(--text-dim);">${t.instruction || ''}</div>
+          </div>
+          <div class="transfer-right">
+            <span class="transfer-amount" style="color:${amount === 0 ? 'var(--text-muted)' : 'var(--copper-light)'};">${fmt(amount)}</span>
+            <button class="copy-mini" onclick="copyTransfer(this, ${idx})">${vi ? 'Chép' : 'Copy'}</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      const total = Number(liveData.totalTonightOutflow || 0);
+      const totalIdx = liveCopyTexts.length;
+      liveCopyTexts.push((vi ? 'Tổng tiền xuất đêm nay' : "Tonight's total outflow") + ': ' + fmt(total));
+
+      el.innerHTML = `
+        <p class="kpi-sub" style="margin-bottom:14px;">${vi ? 'Số tiền Quán chuyển đúng đêm chốt sổ. Bấm “Chép” để dán vào Zalo.' : 'Exact amounts the bar transfers on close night. Tap “Copy” to paste into Zalo.'}</p>
+        ${rows}
+        <div class="transfer-total">
+          <div>
+            <div class="kpi-label" style="margin-bottom:2px;">${vi ? 'Tổng Tiền Xuất Đêm Nay' : "Tonight's Total Outflow"}</div>
+            <div class="kpi-sub">${vi ? 'Gồm mặt bằng 6M + Quỹ Mèo 5% + bù quỹ ứng + chia lời' : 'Includes 6M rent + 5% Cat Fund + float top-ups + profit share'}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="transfer-amount" style="font-size:1.3rem;">${fmt(total)}</span>
+            <button class="copy-mini" onclick="copyTransfer(this, ${totalIdx})">${vi ? 'Chép tổng' : 'Copy total'}</button>
+          </div>
+        </div>`;
+    }
+
+    function renderLiveReserve() {
+      const el = document.getElementById('live-reserve');
+      if (!el) return;
+      const vi = currentLang === 'vi';
+      const rd = liveData.reserveAndDebt || {};
+      const debtRemaining = Number(rd.debtRemaining || 0);
+      const absDebt = Math.abs(debtRemaining);
+      const repaidPct = Math.max(0, Math.min(100, pctNum(rd.debtRepaidPct, 0)));
+      const quarter = Math.floor(absDebt / 4);
+      const half = absDebt - quarter * 2;
+
+      el.innerHTML = `
+        <div class="mini-kpi-row">
+          <div class="mini-kpi"><div class="lbl">${vi ? 'Trích Tái Đầu Tư Tháng Này' : 'Reserve Carved This Month'}</div><div class="val" style="color:#F2B95E;">${fmt(rd.reserveThisMonth || 0)}</div></div>
+          <div class="mini-kpi"><div class="lbl">${vi ? 'Quỹ Tái Đầu Tư Khả Dụng' : 'Reserve Available'}</div><div class="val" style="color:#5CD69C;">${fmt(rd.reserveAvailable || 0)}</div></div>
+          <div class="mini-kpi"><div class="lbl">${vi ? 'Nợ Gốc Còn Lại' : 'Legacy Debt Left'}</div><div class="val" style="color:#F07B75;">${fmt(debtRemaining)}</div></div>
+          <div class="mini-kpi"><div class="lbl">${vi ? 'Dự Phóng Sau Tháng Này' : 'Forecast After This Month'}</div><div class="val">${fmt(rd.debtForecastAfterMonth || 0)}</div></div>
+        </div>
+        <div class="kpi-label" style="margin-bottom:2px;"><span>${vi ? 'Tiến Độ Trả Nợ Gốc' : 'Legacy Debt Paydown Progress'}</span><span>${repaidPct}%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.max(repaidPct, 1)}%"></div></div>
+        <div class="progress-caption">
+          <span>${fmt(rd.initialDebt || 0)}</span>
+          <span>${vi ? 'Đã trả' : 'Repaid'}: ${fmt(rd.debtRepaid || 0)}</span>
+          <span>0 ₫</span>
+        </div>
+        <div class="split-row">
+          <div class="split-chip">Hưng + Liên · 50%<b>${fmt(half)}</b></div>
+          <div class="split-chip">Nhật Hạ · 25%<b>${fmt(quarter)}</b></div>
+          <div class="split-chip">Bảo Tín · 25%<b>${fmt(quarter)}</b></div>
+        </div>`;
+    }
+
+    function renderLiveHistory() {
+      const el = document.getElementById('live-history');
+      if (!el) return;
+      const vi = currentLang === 'vi';
+      const rows = Array.isArray(liveData.monthlyHistory) ? liveData.monthlyHistory : [];
+      if (!rows.length) {
+        el.innerHTML = '<div class="live-empty">' + (vi ? 'Chưa có lịch sử chốt sổ.' : 'No close history yet.') + '</div>';
+        return;
+      }
+      const body = rows.map(r => {
+        const m = String(r.month || '');
+        const label = /^\d{4}-\d{2}$/.test(m) ? 'T' + m.slice(5, 7) + '/' + m.slice(0, 4) : m;
+        const settled = String(r.status || '').toLowerCase() === 'settled';
+        return `<tr>
+          <td><b class="mono">${label}</b></td>
+          <td class="num">${fmt(r.posSales || 0)}</td>
+          <td class="num">${fmt(r.actualRevenue || 0)}</td>
+          <td class="num">${fmt(r.catFund || 0)}</td>
+          <td class="num">${fmt(r.totalOpex || 0)}</td>
+          <td class="num" style="color:#5CD69C;font-weight:700;">${fmt(r.netProfit || 0)}</td>
+          <td class="num" style="color:#F2B95E;">${fmt(r.reserveAmount || 0)}</td>
+          <td class="num">${fmt(r.distributableProfit || 0)}</td>
+          <td><span class="pill-status pill-${settled ? 'green' : 'amber'}">${settled ? (vi ? 'Đã chốt' : 'Settled') : (vi ? 'Nháp' : 'Draft')}</span></td>
+        </tr>`;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="table-wrap">
+          <table class="live-table">
+            <thead><tr>
+              <th>${vi ? 'Tháng' : 'Month'}</th>
+              <th class="num">${vi ? 'Doanh Thu POS' : 'POS Sales'}</th>
+              <th class="num">${vi ? 'Doanh Thu Thực' : 'Actual Revenue'}</th>
+              <th class="num">${vi ? 'Quỹ Mèo 5%' : 'Cat Fund 5%'}</th>
+              <th class="num">${vi ? 'Chi Phí Hoạt Động' : 'Operating Cost'}</th>
+              <th class="num">${vi ? 'Lợi Nhuận Ròng' : 'Net Profit'}</th>
+              <th class="num">${vi ? 'Hũ 20%' : 'Reserve 20%'}</th>
+              <th class="num">${vi ? 'Chia Lời / Trả Nợ' : 'Distributable'}</th>
+              <th>${vi ? 'Trạng Thái' : 'Status'}</th>
+            </tr></thead>
+            <tbody>${body}</tbody>
+          </table>
+        </div>
+        <p class="kpi-sub" style="margin-top:12px;">${vi ? 'Mọi tháng đều đi qua đúng 6 bước: doanh thu → Quỹ Mèo 5% → chi phí → lãi ròng → Hũ 20% → 80% chia lời/trả nợ gốc.' : 'Every month runs the same 6 steps: revenue → 5% Cat Fund → opex → net profit → 20% reserve → 80% dividend/debt paydown.'}</p>`;
+    }
+
+    function copyTransfer(btn, idx) {
+      const text = liveCopyTexts[idx] || '';
+      const done = () => {
+        if (!btn) return;
+        const old = btn.textContent;
+        btn.classList.add('done');
+        btn.textContent = currentLang === 'vi' ? 'Đã chép ✓' : 'Copied ✓';
+        setTimeout(() => { btn.classList.remove('done'); btn.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function loadOpsCache() {
+      const raw = opsStorageGet(OPS_CACHE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.pnl) {
+            liveData = parsed;
+            liveSource = 'cache';
+            liveStamp = parsed.updatedAt ? new Date(parsed.updatedAt) : null;
+            renderLive();
+            return;
+          }
+        } catch (e) {}
+      }
+      liveData = OPS_FALLBACK;
+      liveSource = 'fallback';
+      liveStamp = OPS_FALLBACK.updatedAt ? new Date(OPS_FALLBACK.updatedAt) : null;
+      renderLive();
+    }
+
+    async function fetchOpsLive(forceRefresh) {
+      const pin = getOpsPin();
+      if (!pin) return 'nopin';
+      liveRefreshing = true;
+      renderLiveStatus();
+      try {
+        const url = OPS_API_URL + (forceRefresh ? '?refresh=true' : '');
+        const res = await fetch(url, {
+          method: 'GET',
+          headers: { 'x-ops-pin': pin, 'Accept': 'application/json' },
+          cache: 'no-store'
+        });
+        if (res.status === 401) {
+          liveRefreshing = false;
+          renderLiveStatus();
+          return 'unauthorized';
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || !data.pnl) throw new Error('Malformed payload');
+        liveData = data;
+        liveSource = 'live';
+        liveStamp = data.updatedAt ? new Date(data.updatedAt) : new Date();
+        opsStorageSet(OPS_CACHE_KEY, JSON.stringify(data));
+        liveRefreshing = false;
+        renderLive();
+        return 'ok';
+      } catch (err) {
+        liveRefreshing = false;
+        loadOpsCache();
+        return 'offline';
+      }
+    }
+
+    function refreshLive() {
+      if (liveRefreshing) return;
+      fetchOpsLive(true).then(result => {
+        if (result === 'unauthorized') {
+          opsStorageDel(OPS_PIN_KEY);
+          showPinModal(true);
+        }
+      });
+    }
+
+    function showPinModal(withError) {
+      const ov = document.getElementById('pin-overlay');
+      if (!ov) return;
+      ov.style.display = 'flex';
+      const input = document.getElementById('pin-input');
+      if (input) {
+        input.value = '';
+        setTimeout(() => input.focus(), 60);
+      }
+      const err = document.getElementById('pin-error');
+      if (err) {
+        err.textContent = currentLang === 'vi' ? 'Mã PIN không đúng' : 'Incorrect PIN';
+        err.style.display = withError ? 'block' : 'none';
+      }
+      const btn = document.getElementById('pin-submit');
+      const lbl = document.getElementById('pin-submit-label');
+      if (btn) btn.disabled = false;
+      if (lbl) lbl.textContent = currentLang === 'vi' ? 'Mở Khoá' : 'Unlock';
+    }
+
+    function hidePinModal() {
+      const ov = document.getElementById('pin-overlay');
+      if (ov) ov.style.display = 'none';
+    }
+
+    function setPinError(msg) {
+      const err = document.getElementById('pin-error');
+      if (!err) return;
+      err.textContent = msg;
+      err.style.display = 'block';
+    }
+
+    async function submitPin() {
+      if (pinBusy) return;
+      const input = document.getElementById('pin-input');
+      const btn = document.getElementById('pin-submit');
+      const val = (input ? input.value : '').replace(/\D/g, '').slice(0, 4);
+
+      if (val.length !== 4) {
+        setPinError(currentLang === 'vi' ? 'Nhập đủ 4 chữ số' : 'Enter all 4 digits');
+        return;
+      }
+
+      pinBusy = true;
+      opsStorageSet(OPS_PIN_KEY, val);
+      const lbl = document.getElementById('pin-submit-label');
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.textContent = currentLang === 'vi' ? 'Đang kiểm tra…' : 'Checking…';
+
+      const result = await fetchOpsLive(true);
+      pinBusy = false;
+
+      if (result === 'unauthorized') {
+        opsStorageDel(OPS_PIN_KEY);
+        if (btn) btn.disabled = false;
+        if (lbl) lbl.textContent = currentLang === 'vi' ? 'Mở Khoá' : 'Unlock';
+        setPinError(currentLang === 'vi' ? 'Mã PIN không đúng' : 'Incorrect PIN');
+        if (input) { input.value = ''; input.focus(); }
+        return;
+      }
+
+      // 'ok' unlocks. 'offline' keeps the PIN so the bar can reopen the page
+      // without network and still see the cached snapshot.
+      hidePinModal();
+    }
+
+    function lockPin() {
+      opsStorageDel(OPS_PIN_KEY);
+      showPinModal(false);
+    }
+
+    function onPinInput(el) {
+      el.value = el.value.replace(/\D/g, '').slice(0, 4);
+      if (el.value.length === 4) submitPin();
+    }
+
+    function initOpsFinance() {
+      loadOpsCache();
+      switchPageView('live');
+      if (getOpsPin()) {
+        fetchOpsLive(false);
+      } else {
+        showPinModal(false);
+      }
     }
 
     function setSurplusMode(mode) {
@@ -1863,6 +2904,7 @@
       document.body.classList.toggle('lang-en', lang === 'en');
       document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      if (liveData) renderLive();
       updateFloats();
       updateKet();
       updateWaterfall();
@@ -2044,6 +3086,7 @@
     updateKet();
     updateWaterfall();
     updateExit();
+    initOpsFinance();
   </script>
 </body>
 </html>

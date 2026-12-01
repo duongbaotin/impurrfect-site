@@ -41,7 +41,7 @@ src/
 │   ├── menu/index.astro    → Live customer menu (`menuBaserow`, canonical rows + Featured Carousel)
 │   ├── menu-preview/index.astro → Staging menu (`menuBaserowPreview`, canonical + complete `testing` rows, noindex, unlinked)
 │   └── menu-v0/index.astro → Hidden YAML archive (legacy `src/content/menu/*.yaml`, noindex, unlinked)
-│   (public/ops-finance/index.html → Internal Financial & Operating Blueprint, standalone static HTML, noindex, unlinked)
+│   (public/ops-finance/index.html → Internal Financial & Operating Blueprint, standalone static HTML + client-side live dashboard (IMP-19: 3 tabs, PIN gate, n8n webhook fetch, localStorage offline cache), noindex, unlinked)
 ├── content/menu/*.yaml     → One YAML per menu item (archive behind /menu-v0)
 ├── content.config.ts       → Zod schema + `menu` (YAML), `menuBaserow` (/menu) and `menuBaserowPreview` (/menu-preview) collections
 ├── data/

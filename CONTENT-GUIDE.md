@@ -11,7 +11,7 @@ How to edit site content for **impurrfect (a cat dive bar)** / **impurrfect bar*
 | Landing page (`/`) | `src/pages/index.astro` |
 | Contact (`/contact`) | `src/pages/contact.astro` |
 | 404 page | `src/pages/404.astro` |
-| Financial & Operating Blueprint (`/ops-finance`) | `public/ops-finance/index.html` (internal-only standalone HTML, synced from `../operation-finance/docs/financial-blueprint.html`) |
+| Financial & Operating Blueprint (`/ops-finance`) | `public/ops-finance/index.html` (internal-only standalone HTML, synced from `../operation-finance/docs/financial-blueprint.html`). Since `IMP-19` the page is a client-side live dashboard: 3 tabs (Live Dashboard / Guidebook / Simulators), a 4-digit PIN gate stored in `localStorage` (`impurrfect_ops_pin`), and runtime data from the n8n webhook `https://n8n-zalo.meowracle.space/webhook/ops-finance-data` (`x-ops-pin` header, `?refresh=true` to force a sheet re-fetch). Data values are **not** in this HTML anymore — edit the Google Sheet, not the markup. |
 | SEO titles, descriptions | `title` and `description` props on `<MainLayout>` in each page |
 
 The brand word "impurrfect" is a reusable component:
