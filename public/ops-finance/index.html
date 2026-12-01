@@ -2369,6 +2369,14 @@
       });
     }
 
+    function fmtAge(ms) {
+      const s = Math.round(ms / 1000);
+      if (s < 60) return s + 's';
+      const m = Math.round(s / 60);
+      if (m < 60) return m + 'm';
+      return (m / 60).toFixed(1).replace('.0', '') + 'h';
+    }
+
     function renderLive() {
       if (!liveData) return;
       const vi = currentLang === 'vi';
@@ -2407,7 +2415,7 @@
 
       if (cacheTag) {
         if (isLive) {
-          cacheTag.textContent = (liveData && liveData.cached) ? '⚡ Cache 60s' : '🌐 Live';
+          cacheTag.textContent = (liveData && liveData.cached) ? '⚡ Cache 4h' : '🌐 Live';
         } else {
           cacheTag.textContent = liveSource === 'cache'
             ? (vi ? '📦 Bản lưu localStorage' : '📦 localStorage cache')
@@ -2418,7 +2426,7 @@
       if (ageTag) {
         const age = liveData && liveData.cacheAgeMs;
         ageTag.style.display = (!isLive || age == null) ? 'none' : 'inline-block';
-        ageTag.textContent = (age == null) ? '' : '⏱ ' + Math.round(age / 1000) + 's';
+        ageTag.textContent = (age == null) ? '' : '⏱ ' + fmtAge(age);
       }
 
       if (btn && icon && label) {
