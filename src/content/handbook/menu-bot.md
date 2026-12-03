@@ -7,7 +7,6 @@ icon: '🍸'
 readTime: '8 phút'
 updatedAt: '2026-12'
 ---
-
 > **Dành cho:** Toàn bộ nhân sự quán (`Staff` · `Manager` · `Owner`)\
 > **Mục tiêu:** Tra cứu công thức, điều chỉnh giá/menu, tắt/bật món khi hết nguyên liệu, và xuất bản menu lên website + máy POS Loyverse chỉ bằng tin nhắn Zalo tự nhiên.\
 > **Phiên bản:** `v2.1` (Cập nhật ngày 13/11/2026 sau khi hoàn thiện `IMP-48` — gắn/xoá ảnh món)
@@ -16,7 +15,7 @@ updatedAt: '2026-12'
 
 ## 1. Tổng Quan Về Bot & Phân Quyền Nhân Sự
 
-Zalo Bot của `im*purr*fect bar` được kết nối trực tiếp với **Master Recipe Book (Baserow** `591339`**)**, **Website khách (**`impurrfect-bar.meowracle.space`**)**, và **Hệ thống máy tính tiền Loyverse POS** tại quầy.
+Zalo Bot của `im*purr*fect bar` được kết nối trực tiếp với **Master Recipe Book (Baserow** `591339`)**, **Website khách (`impurrfect-bar.meowracle.space`)**, và **Hệ thống máy tính tiền Loyverse POS** tại quầy.
 
 Bot hiểu ngôn ngữ tự nhiên hàng ngày (giọng Sài Gòn gần gũi `bọn mình / bạn`), không cần gõ lệnh cứng nhắc.
 
@@ -90,8 +89,8 @@ Khi quán đột ngột hết một nguyên liệu (VD: hết bạc hà tươi, 
 - **Cách bot phản hồi:**
   1. Bot sẽ tự động dò tìm trong kho công thức xem có bao nhiêu món dùng bạc hà.
   2. Bot đưa ra **danh sách xem trước (Preview)**: *"Sẽ chuyển 3 món sau sang tạm hết: Mojito, Watermelon Mint Cooler, Coconut Mint Cooler. Xác nhận tắt không bạn?"*
-  3. Bạn chỉ cần trả lời: *"Ừ"* hoặc *"OK"* -> Bot tắt đồng loạt cả 3 món ngay lập tức!
-- **Khi nhập lại nguyên liệu:** *"Bạc hà về rồi, bật lại các món dùng bạc hà nhé"* -> Bot hỏi xác nhận rồi bật lại.
+  3. Bạn chỉ cần trả lời: *"Ừ"* hoặc *"OK"* → Bot tắt đồng loạt cả 3 món ngay lập tức!
+- **Khi nhập lại nguyên liệu:** *"Bạc hà về rồi, bật lại các món dùng bạc hà nhé"* → Bot hỏi xác nhận rồi bật lại.
 
 ### 3.3 Chỉnh sửa giá bán & Giá khuyến mãi (`promo_price` — `IMP-41`)
 
@@ -107,7 +106,7 @@ Mọi thay đổi giá cho 1 món sẽ được **áp dụng ngay lập tức**:
 Để đưa một món lên thanh lướt **Featured & Specials** trên cùng của trang web menu:
 
 - **Gắn nhãn:** *"Gắn tag Promo cho Bourbon Highball"* (các tag hợp lệ: `New`, `Special`, `Promo`, `Seasonal`, `Limited`).
-- **Gỡ nhãn:** *"Xoá featured tag của Bourbon Highball"* -> Món sẽ tự rời khỏi thanh Carousel.
+- **Gỡ nhãn:** *"Xoá featured tag của Bourbon Highball"* → Món sẽ tự rời khỏi thanh Carousel.
 
 ### 3.5 Chỉnh sửa câu chữ, mô tả & cách pha (`IMP-41`)
 
@@ -116,11 +115,11 @@ Mọi thay đổi giá cho 1 món sẽ được **áp dụng ngay lập tức**:
 - **Đổi cách pha chế cho nhân viên:** *"Đổi cách pha của món Old Fashioned thành: Khuấy đều với đá trong mixing glass 30 vòng, rót vào ly rock có đá khối to."*
 - **Đổi trang trí:** *"Đổi garnish của Whiskey Sour thành: 1 quả cherry và vỏ cam xoắn"*
 - **Đổi tên món (`new_name`):** *"Đổi tên món Glowcane (name TBD) thành Glowcane"*
-  - *(Lưu ý: Đổi tên món là thao tác quan trọng, bot sẽ hiển thị xem trước và hỏi xác nhận `OK` trước khi đổi).*
+  - *(Lưu ý: Đổi tên món là thao tác quan trọng, bot sẽ hiển thị xem trước và hỏi xác nhận* `OK` *trước khi đổi).*
 
 ### 3.6 Tạo món mới & Chuẩn bị lên Menu
 
-- **Tạo món nháp mới:** *"Tạo món nháp mới: tên Matcha Sour, nhóm Cocktails, giá 139k, mô tả..."* -> Món được lưu vào trạng thái `planning` (chưa hiện lên web).
+- **Tạo món nháp mới:** *"Tạo món nháp mới: tên Matcha Sour, nhóm Cocktails, giá 139k, mô tả..."* → Món được lưu vào trạng thái `planning` (chưa hiện lên web).
 - **Kiểm tra món sắp lên menu:** *"Nhóm planning có những món nào sẵn sàng lên menu?"*
 - **Đưa món lên menu:** *"Đưa món Bee's Knees lên menu nhé"* (Bot sẽ kiểm tra xem món đã đủ giá, mô tả, ảnh ly chưa trước khi bật).
 
@@ -211,13 +210,11 @@ Quản Trị có toàn bộ quyền hạn của Quản lý ở Mục 3, cộng t
 Ngoài menu, bot còn quản lý **việc nhà của quán** trên bảng riêng **`BAR`** (`impurrfect Bar Team`) tại `plan.meowracle.space`. Dùng được ở **Group Chat chung** và **DM riêng** — ai trong nhóm cũng tạo/giao/xong việc được; quyền sửa menu/giá vẫn chỉ ở DM của chủ/quản lý.
 
 ### 6.1 Bảng BAR có gì
-
 - **4 cột:** `To Do` → `Doing` → `Done` → `Canceled`. Mỗi việc có mã `BAR-1`, `BAR-2`...
 - **4 người phụ trách:** Tín, Hạ, Chị Liên, Anh Hưng (hoặc "Cả nhóm").
 - **5 nhóm việc:** `mua-do` (mua nguyên liệu/đá/ly), `quan-vanhanh` (dọn dẹp, sửa chữa, chuẩn bị), `meo` (thức ăn/cát/thú y cho mèo), `marketing` (chụp ảnh, bài đăng, in menu), `tai-chinh` (hoá đơn, tiền nhà, Két Quán).
 
 ### 6.2 Các câu lệnh mẫu
-
 | Mục đích | Câu lệnh mẫu |
 |---|---|
 | Xem việc cần làm | *"@Bot việc cần làm"* |
@@ -236,7 +233,6 @@ Ngoài menu, bot còn quản lý **việc nhà của quán** trên bảng riêng
 - Nếu nhiều việc cùng khớp tên, bot sẽ liệt kê `[BAR-x]` để bạn chọn, không tự đoán.
 
 ### 6.3 Thông báo tự động (không spam)
-
 - **Tạo/giao việc trên web** (`plan.meowracle.space`) → bot gửi **1 tin ngắn** vào Group Chat: `📋 Việc mới trên bảng [BAR-4]: ...`.
 - Việc tạo **từ Zalo** được đánh dấu `<!-- via:zalo -->` nên **không bị báo trùng** về nhóm.
 - **Thứ 3 lúc 12:00:** tổng hợp việc đang mở theo từng người. **Không có việc nào → im lặng tuyệt đối.**

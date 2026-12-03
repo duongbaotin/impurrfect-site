@@ -7,7 +7,6 @@ icon: '💰'
 readTime: '5 phút'
 updatedAt: '2026-12'
 ---
-
 > **Dành cho:** Tín, Hạ, Chị Liên, Anh Hưng & Co-founders quán **im*purr*fect (a cat dive bar)**.  
 > **Tôn chỉ:** Đơn giản tối đa, không ai phải mở Google Sheets khi đang xách đồ ở chợ hay bận việc. 100% chi phí được ghi nhận, trừ quỹ cuốn chiếu và cập nhật giá vốn tự động ngay trong **Zalo quen thuộc**!
 
@@ -16,7 +15,6 @@ updatedAt: '2026-12'
 ## 1. Tóm Tắt 30 Giây: Quỹ Hoạt Động Của Quán Hoạt Động Thế Nào?
 
 Quán vận hành theo **Cơ Chế Cuốn Chiếu 10 Triệu** (`10M VND Revolving Float`):
-
 1. **Quỹ 3M Cá Nhân (Liên 3M, Hạ 3M, Tín 3M):** Quán cấp sẵn 3.000.000 ₫ trong tài khoản mỗi người. Mua đồ trên 100.000 ₫ (rượu, siro, ly, sửa chữa, trái cây sỉ...) thì dùng quỹ này chuyển khoản, rồi nhắn Zalo 1 câu để bot ghi sổ.
 2. **Két Quán 1M (Tiền mặt tại quầy bar):** Dành cho chi lặt vặt dưới 100.000 ₫ (mua đá, chanh sả lẻ, tip ship...). Lấy tiền mặt xài, **tuyệt đối không cần giữ hoá đơn**. Cuối tháng đếm tiền còn lại nạp bù 1 lần.
 3. **Khi Quỹ 3M còn dưới 1.000.000 ₫:** Sau mỗi lần bạn ghi chi phí, bot sẽ tự động báo số dư còn lại. Khi quỹ xuống dưới 1M, bot sẽ nhắc quán chuyển khoản nạp bù về lại đúng 3M!
@@ -39,7 +37,6 @@ Mỗi lần chi tiền, bạn chỉ mất đúng **5 giây trên Zalo** qua 2 b�
 ## 3. Cách Nhắn Tin Với Bot Trên Zalo (Cực Dễ & Tự Nhiên)
 
 Bạn có thể nhắn ở 2 nơi:
-
 - **Trong Nhóm Zalo Co-founders:** Gắn thẻ `@Bot impurrfect` ở đầu câu để cả nhóm cùng nắm chi tiêu minh bạch (VD: `@Bot chợ 2kg chanh 70k`).
 - **Trong Tin Nhắn Riêng (1-1) Với Bot:** Nhắn trực tiếp không cần gắn thẻ (VD: `chợ 2kg chanh 70k`), rất tiện khi đang đi đường.
 
@@ -76,14 +73,11 @@ Bạn có thể nhắn ở 2 nơi:
 ## 5. Cách Hủy Hoặc Sửa Khi Ghi Nhầm
 
 ### Trường hợp 1: Khi đang ở bước xem trước (Chưa bấm "OK")
-
 - Bạn chỉ cần nhắn chữ: **`"Hủy"`** (hoặc *"hủy đi"*, *"thôi"*, *"bỏ qua"*).
 - Bot sẽ xóa bản nháp ngay lập tức và báo: *"Đã hủy giao dịch."*
 
 ### Trường hợp 2: Khi đã lỡ bấm "OK" và lưu vào sổ rồi
-
 Nếu phát hiện gõ nhầm số tiền hoặc người chi sau khi đã lưu:
-
 - Bạn nhìn vào mã giao dịch trong tin nhắn biên lai của bot (Ví dụ: `EXP-202612-004`).
 - Nhắn vào Zalo:  
   > **`xóa EXP-202612-004`** *(hoặc: `hủy EXP-202612-004`)*

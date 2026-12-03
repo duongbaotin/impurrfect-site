@@ -7,7 +7,6 @@ icon: '🏦'
 readTime: '6 phút'
 updatedAt: '2026-12'
 ---
-
 *(Dành riêng cho 4 Co-founders: Tín, Hạ, Liên, Hưng — im*purr*fect bar)*
 
 > **Tôn chỉ số 1:** Cả 4 người đều có công việc ban ngày. Mục tiêu của hệ thống này là **đơn giản tối đa, minh bạch 100%, và giải phóng đầu óc (peace of mind)**. Không ai phải gánh tiền túi, không ai phải ghi chép vụn vặt, và không ai phải đau đầu tính toán thủ công mỗi cuối tháng.
@@ -38,14 +37,13 @@ updatedAt: '2026-12'
 - **Khi nào thì được nạp bù quỹ 3M ("Cơ Chế Cuốn Chiếu")?**
   - Khi số dư quỹ của bạn **xuống dưới 1.000.000 ₫** (bảng tính báo đỏ `🔴 Cần bù X ₫`):
   - Tài khoản chính của quán sẽ bắn khoản tiền bạn đã chi để kéo quỹ cá nhân về lại đúng **3.000.000 ₫** (được làm nhiều lần trong tháng nếu mua nhiều).
-  - Đổi trạng thái các dòng đã chi từ `Pending` -> **`Replenished`**.
+  - Đổi trạng thái các dòng đã chi từ `Pending` → **`Replenished`**.
 
 ---
 
 ## ⚖️ PHẦN 3: NGUYÊN TẮC DUNG SAI & XỬ LÝ LỆCH FLOAT (PEACE OF MIND)
 
 Thực tế mua bán không tránh khỏi việc quên ghi 1 bịch đá 10k hay tiền tip 15k:
-
 - **Lệch < 50.000 ₫ (như Tín lệch 15k, Hạ lệch 49đ):** Tự động ghi 1 dòng `Chi lặt vặt quên note` vào `Expense_Log` để kéo số dư trên sổ khớp 100% với số dư thực tế trong tài khoản ngân hàng của bạn. Quán chịu khoản này, **không ai phải tự bỏ tiền túi bù vào**.
 - **Lệch 50k - 200k:** Tra nhanh app ngân hàng trong 1-2 phút xem chuyển cho ai.
 - **Lệch > 200k:** Báo nhóm cùng rà soát để tránh sót hoá đơn lớn.
@@ -57,27 +55,23 @@ Thực tế mua bán không tránh khỏi việc quên ghi 1 bịch đá 10k hay
 Đêm cuối tháng (như tối nay, 30/11), người đóng ca chỉ cần làm 3 việc:
 
 ### Bước 1: Xử lý Két Quán 1M (Mất 30 giây)
-
 - Mở hộp Két 1M ra đếm tiền mặt thực tế còn lại.
 - **Công thức:** `Chi phí lặt vặt tháng = 1.000.000 ₫ - Tiền mặt đếm được`.
-- *Ví dụ:* Đếm két thấy còn `915.000 ₫` -> Tháng này đã xài hết `85.000 ₫`.
+- *Ví dụ:* Đếm két thấy còn `915.000 ₫` → Tháng này đã xài hết `85.000 ₫`.
 - Nhập **đúng 1 dòng duy nhất** vào `Expense_Log`:
   - Tên món: `Chi lặt vặt Két Quán Tháng 11`
   - Số tiền: `85.000 ₫`
   - Danh mục: `Vận hành`
   - Nguồn chi: `Két Quán (1M)`
-- Lấy tiền từ doanh thu bỏ bù vào két -> Két trở về đúng **1.000.000 ₫ sạch sẽ** cho ngày mùng 1 tháng sau.
+- Lấy tiền từ doanh thu bỏ bù vào két → Két trở về đúng **1.000.000 ₫ sạch sẽ** cho ngày mùng 1 tháng sau.
 
 ### Bước 2: Điền 3 con số vào tab `Monthly_Close_Standard`
-
 Mở dòng của tháng đó lên và gõ 3 ô:
-
 1. **Tiền mặt thu (Cột C)**: Tổng tiền mặt khách trả trong tháng (đã trừ phần thối).
 2. **Chuyển khoản thu (Cột D)**: Tổng tiền khách quét mã QR vào tài khoản quán.
 3. **Bill sau 12h đêm (Cột E)**: Nếu đêm nay có khách ngồi uống qua 12h đêm, tổng tiền các bill đó gõ vào đây (để tự động dời doanh thu sang tháng sau theo nguyên tắc `Principle`).
 
 ### Bước 3: Xử lý Bill nợ bạn bè & Nhìn "Bảng Lệnh Chuyển Khoản" tự động
-
 - **Bill nợ bạn bè (như bạn Hạ nợ 386k, QR lỗi 2.293M vào TK Chị Liên):** Doanh thu vẫn ghi nhận đủ; số tiền này sẽ **cấn trừ trực tiếp vào tiền chuyển khoản của người đó** đêm nay. Quán không bị đọng nợ xấu, không thất thoát 1 đồng!
 - **Bảng Lệnh Chuyển Khoản Chốt Sổ (Xem tại dòng 22–27 tab `Monthly_Close_Standard` hoặc Khối 3 tab `01_Dashboard_Tong_Quan`):**
   Quán đã thiết lập sẵn bảng tính tự động chốt số tiền cần chuyển khoản cho từng người:
@@ -110,13 +104,11 @@ Mở dòng của tháng đó lên và gõ 3 ô:
 ## 🛡️ PHẦN 6: CÁC QUY TẮC BẢO VỆ TÚI TIỀN CO-FOUNDERS
 
 ### 1. Mua đồ lớn / Sửa quán thì lấy tiền ở đâu? (Quy tắc CapEx)
-
-- **Nếu đồ nhỏ (< 500k):** Mua bóng đèn, vòi nước, băng keo -> Tính vào chi phí tháng bình thường (`Vận hành`).
-- **Nếu đồ lớn (> 1M):** Mua tủ mát, thay quạt công nghiệp, sửa sàn quán -> Phân loại là **`Đầu tư / sửa chữa`**.
+- **Nếu đồ nhỏ (< 500k):** Mua bóng đèn, vòi nước, băng keo → Tính vào chi phí tháng bình thường (`Vận hành`).
+- **Nếu đồ lớn (> 1M):** Mua tủ mát, thay quạt công nghiệp, sửa sàn quán → Phân loại là **`Đầu tư / sửa chữa`**.
 - **Ý nghĩa sống còn:** Khoản tiền này sẽ **rút từ Hũ Tái Đầu Tư 20%**, **KHÔNG trừ vào lợi nhuận chia tháng**. Tiền chia hàng tháng của 4 người được bảo toàn!
 
 ### 2. Khi nào thì hết nợ và chuyển sang chia Cổ Tức thuần?
-
 - Tiền nợ gốc ban đầu (chi phí setup quán trước tháng 9) là `-28.288.304 ₫`.
 - Đã trả được `13.861.410 ₫` (đạt tiến độ **49%**).
 - **Hiện tại nợ chỉ còn `-14.426.894 ₫`** (Liên+Hưng: `-7.2M`, Hạ: `-3.6M`, Tín: `-3.6M`).

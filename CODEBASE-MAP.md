@@ -65,7 +65,9 @@ src/
     └── handbook.css        → Handbook-only palette, sticky bar, card/TOC/prose styles (imports global.css)
 
 scripts/
-└── check-menu-order.mjs    → Cross-entry guard: fails the build if two items in one category share `order`
+├── check-menu-order.mjs    → Cross-entry guard: fails the build if two items in one category share `order`
+├── sync-handbook.mjs       → `npm run sync:handbook`: pulls the 4 handbook Docs from It's a Plan (`IMP` 36/30/33/26), cleans plan-editor Markdown, rewrites only drifted pages
+└── trigger-staging-deploy.mjs → `npm run deploy:staging`: POSTs the Vercel deploy hook for `/menu-preview`
 ```
 
 ---
@@ -127,7 +129,7 @@ scripts/
 | Landing page copy + hero CTA | `src/pages/index.astro` |
 | Contact inquiry note | `src/pages/contact.astro` |
 | Handbook hub copy / card summaries | `src/pages/handbook/index.astro` (chrome) + frontmatter `title` / `description` in `src/content/handbook/*.md` |
-| Handbook guide body / Zalo syntax examples | `src/content/handbook/*.md` (canonical source is the linked It's a Plan Doc; re-sync on change) |
+| Handbook guide body / Zalo syntax examples | `src/content/handbook/*.md` (canonical source is the linked It's a Plan Doc; re-run `npm run sync:handbook` on change) |
 | 404 page copy | `src/pages/404.astro` |
 | SEO `<title>` / `<description>` | Each page's `<MainLayout>` props |
 | Venue info (address, hours, email) | `src/components/HoursLocation.astro` |
@@ -236,7 +238,8 @@ emergency rollback of the Baserow cutover, not for guests.
 
 ```
 It's a Plan Docs (#36, #30, #33, #26)   ← canonical copy for the PO
-            │  manual ingest: strip leading H1, fix broken markdown, add frontmatter
+            │  npm run sync:handbook (scripts/sync-handbook.mjs):
+            │  strip leading H1, repair editor markdown, NFC, formatting-blind compare
             ▼
 src/content/handbook/*.md ──► `handbook` collection (glob + Zod)
             │

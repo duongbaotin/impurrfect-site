@@ -13,6 +13,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy:staging": "node scripts/trigger-staging-deploy.mjs",
+    "sync:handbook": "node scripts/sync-handbook.mjs",
     "astro": "astro"
   },
   "dependencies": {

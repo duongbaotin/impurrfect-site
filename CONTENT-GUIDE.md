@@ -223,14 +223,27 @@ updatedAt: '2026-12'                         # display string, bump on re-sync
 
 Do **not** add a `# H1` at the top of the Markdown body: the layout renders the title from frontmatter, and a second H1 would duplicate it. Start directly with a `>` intro or `##` section.
 
-### Editing / re-syncing from It's a Plan
+#### One command: `npm run sync:handbook`
 
-The four It's a Plan Docs are the canonical copy the PO reviews; the `.md` files are the web render. When a Doc changes:
+The four It's a Plan Docs are the canonical copy the PO reviews; the `.md` files are the web render. `scripts/sync-handbook.mjs` pulls them and rewrites whatever drifted:
+
+```bash
+npm run sync:handbook
+```
+
+- Reads the API key from `~/.secrets/itsaplan-api-key` (falls back to `"impurrfect-site"` in `~/.secrets/itsaplan-agent-keys.json`).
+- Fetches Docs `36`, `30`, `33`, `26` from `https://plan-api.meowracle.space/mcp` (`get_document`) and cleans the body: drops the duplicate leading `# …` H1, repairs editor noise (broken `****bold**`, stray `**` around inline code, `-→` arrows), decodes HTML entities, and composes Vietnamese diacritics to NFC.
+- Compares with the file ignoring formatting only (blockquotes, blank lines, emphasis/code markers), so a Doc that changed only by editor noise never rewrites a hand-tuned page. A real content change rewrites the body, keeps the existing frontmatter, and bumps `updatedAt` to the current `YYYY-MM`.
+- Idempotent: a second run reports `All 4 handbook pages are up to date.`
+
+Then review the diff and run `npm run check && npm run build` (the schema rejects a missing/empty field).
+
+#### Manual fallback (if the API is unreachable)
 
 1. Copy the Doc body into the matching file, keeping the existing frontmatter.
 2. Strip the Doc's leading `# …` H1 and fix malformed Markdown from the source (for example the old `****Mục tiêu:**` run-on in the menu bot Doc).
 3. Bump `updatedAt` if the snapshot is meaningfully newer.
-4. Run `npm run check && npm run build` (the schema rejects a missing/empty field).
+4. Run `npm run check && npm run build`.
 
 ### Reading UX
 
