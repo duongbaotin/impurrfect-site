@@ -91,8 +91,24 @@ const menuBaserowPreviewCollection = defineCollection({
   schema: menuSchema,
 });
 
+// Internal crew handbook (/handbook): flat markdown guides rendered by
+// HandbookLayout. Not menu data and never public — noindexed, unlinked.
+const handbookCollection = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/handbook' }),
+  schema: z.object({
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1),
+    order: z.number().int(),
+    badge: z.string().trim().min(1),
+    icon: z.string().trim().min(1),
+    readTime: z.string().trim().min(1),
+    updatedAt: z.string().trim().min(1),
+  }),
+});
+
 export const collections = {
   menu: menuCollection,
   menuBaserow: menuBaserowCollection,
   menuBaserowPreview: menuBaserowPreviewCollection,
+  handbook: handbookCollection,
 };

@@ -12,6 +12,8 @@ How to edit site content for **impurrfect (a cat dive bar)** / **impurrfect bar*
 | Contact (`/contact`) | `src/pages/contact.astro` |
 | 404 page | `src/pages/404.astro` |
 | Financial & Operating Blueprint (`/ops-finance`) | `public/ops-finance/index.html` (internal-only standalone HTML, synced from `../operation-finance/docs/financial-blueprint.html`). Since `IMP-19` the page is a client-side live dashboard: 3 tabs (Live Dashboard / Guidebook / Simulators), a 4-digit PIN gate stored in `localStorage` (`impurrfect_ops_pin`), and runtime data from the n8n webhook `https://n8n-zalo.meowracle.space/webhook/ops-finance-data` (`x-ops-pin` header, `?refresh=true` to force a sheet re-fetch). Data values are **not** in this HTML anymore — edit the Google Sheet, not the markup. |
+| Internal handbook hub (`/handbook`) | `src/pages/handbook/index.astro` (hero + search/filter chrome) |
+| Internal handbook guides (`/handbook/expense-bot`, `/bar-team`, `/co-founder-finance`, `/menu-bot`) | `src/content/handbook/*.md` — frontmatter + Markdown; see the handbook section below |
 | SEO titles, descriptions | `title` and `description` props on `<MainLayout>` in each page |
 
 The brand word "impurrfect" is a reusable component:
@@ -189,6 +191,53 @@ All three routes share the exact same modern dive-bar menu UX:
 - `/menu-preview` adds `testing` rows only when they have `menu_category`, a positive `price` (or `price_display`), a non-empty `web_description`, and a positive integer `menu_order` with no collision in its category. Incomplete rows are skipped with a log notice instead of failing the build.
 - `active` and `testing` both render as orderable; only `unavailable` shows the "Currently unavailable" badge. If `web_image` is blank, the item falls back to its linked glassware's `image_key`.
 - The build needs a Baserow token, so `npm run build` requires network access and either `BASEROW_TOKEN` in `.env` or a token file at `~/.secrets/baserow-token` (falls back to `~/.secrets/baserow-database-token`).
+
+---
+
+## Internal handbook (`/handbook`)
+
+The crew & co-founder handbook is a set of four Markdown guides, reachable only by link (no login, no PIN). It is **not** a customer route: every page carries `noindex, nofollow, noarchive`, `/handbook` is disallowed in `public/robots.txt`, kept out of the sitemap by the `astro.config.mjs` filter, and never linked from `Nav.astro` / `Footer.astro`.
+
+### The four guides
+
+| File | Route | Audience |
+|---|---|---|
+| `src/content/handbook/expense-bot.md` | `/handbook/expense-bot` | Co-founders — ghi chi phí & sổ quỹ qua Zalo bot |
+| `src/content/handbook/bar-team.md` | `/handbook/bar-team` | All crew — giao việc & vận hành nhóm qua Zalo |
+| `src/content/handbook/co-founder-finance.md` | `/handbook/co-founder-finance` | Co-founders — quỹ cuốn chiếu, chốt sổ, chia lợi nhuận |
+| `src/content/handbook/menu-bot.md` | `/handbook/menu-bot` | Staff · Manager · Owner — menu, giá, publish web/POS |
+
+### Frontmatter
+
+```yaml
+---
+title: 'Ghi Chi Phí & Sổ Quỹ Qua Zalo Bot'   # page H1 + hub card title
+description: 'Một câu tóm tắt…'              # hub card summary + meta description
+order: 1                                     # hub + sibling-pill order
+badge: 'Co-Founders'                         # audience chip
+icon: '💰'
+readTime: '5 phút'
+updatedAt: '2026-12'                         # display string, bump on re-sync
+---
+```
+
+Do **not** add a `# H1` at the top of the Markdown body: the layout renders the title from frontmatter, and a second H1 would duplicate it. Start directly with a `>` intro or `##` section.
+
+### Editing / re-syncing from It's a Plan
+
+The four It's a Plan Docs are the canonical copy the PO reviews; the `.md` files are the web render. When a Doc changes:
+
+1. Copy the Doc body into the matching file, keeping the existing frontmatter.
+2. Strip the Doc's leading `# …` H1 and fix malformed Markdown from the source (for example the old `****Mục tiêu:**` run-on in the menu bot Doc).
+3. Bump `updatedAt` if the snapshot is meaningfully newer.
+4. Run `npm run check && npm run build` (the schema rejects a missing/empty field).
+
+### Reading UX
+
+- **Hub search** filters the four cards on title, summary, badge and a small Vietnamese keyword map in `src/pages/handbook/index.astro` (so “két”, “lương”, “publish” all match).
+- **1-tap copy:** every fenced block gets a `Copy` button, and any inline `code` is tappable. Both copy via `navigator.clipboard`, falling back to `document.execCommand('copy')` for Zalo's in-app webview, and show `✓ Đã copy` for 2 seconds.
+- **Dark / Paper** is a separate theme from the menu: `<html data-handbook-theme>`, saved under `localStorage` key `impurrfect-handbook-theme` (default `dark`). Changing it never affects `/menu` or `/menu-preview`.
+- **TOC** is generated from the rendered `##` / `###` headings; `rehype-slug` supplies the anchor ids (configured in `astro.config.mjs`).
 
 ---
 

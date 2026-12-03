@@ -12,7 +12,8 @@ docs/menu-drafts/    → Scratch dump for menu bones (.md only, never .yaml). As
 src/assets/images/   → Images imported by components (SVGs/WebPs). Imported with `?url` suffix for direct URL.
 src/
 ├── layouts/
-│   └── MainLayout.astro    → HTML shell: <head>, <Nav>, <Footer>, <slot>, <ImageViewer>
+│   ├── MainLayout.astro    → HTML shell: <head>, <Nav>, <Footer>, <slot>, <ImageViewer>
+│   └── HandbookLayout.astro → Standalone internal shell for /handbook (no Nav/Footer, meta robots, theme bootstrap)
 ├── loaders/
 │   ├── baserow-menu.ts     → Build-time loader factory (`createBaserowMenuLoader`) for `menuBaserow` (/menu) + `menuBaserowPreview` (/menu-preview); one cached fetch per build
 │   └── guest-ingredients.ts → Cleans inventory names / drops packaging for the derived ingredient list
@@ -40,10 +41,13 @@ src/
 │   ├── 404.astro           → Branded 404
 │   ├── menu/index.astro    → Live customer menu (`menuBaserow`, canonical rows + Featured Carousel)
 │   ├── menu-preview/index.astro → Staging menu (`menuBaserowPreview`, canonical + complete `testing` rows, noindex, unlinked)
-│   └── menu-v0/index.astro → Hidden YAML archive (legacy `src/content/menu/*.yaml`, noindex, unlinked)
+│   ├── menu-v0/index.astro → Hidden YAML archive (legacy `src/content/menu/*.yaml`, noindex, unlinked)
+│   ├── handbook/index.astro → Internal handbook hub (4 cards + Alpine keyword filter, noindex, unlinked)
+│   └── handbook/[slug].astro → Internal guide sub-pages (breadcrumbs, sibling pills, TOC, 1-tap copy)
 │   (public/ops-finance/index.html → Internal Financial & Operating Blueprint, standalone static HTML + client-side live dashboard (IMP-19: 3 tabs, PIN gate, n8n webhook fetch, localStorage offline cache), noindex, unlinked)
 ├── content/menu/*.yaml     → One YAML per menu item (archive behind /menu-v0)
-├── content.config.ts       → Zod schema + `menu` (YAML), `menuBaserow` (/menu) and `menuBaserowPreview` (/menu-preview) collections
+├── content/handbook/*.md   → Four internal guides (expense-bot, bar-team, co-founder-finance, menu-bot)
+├── content.config.ts       → Zod schemas + `menu`, `menuBaserow`, `menuBaserowPreview` and `handbook` collections
 ├── data/
 │   ├── categories.ts       → Category metadata (name, nameVie, description, descriptionVie, order)
 │   ├── menu-moods.ts       → Preview mood-pill definitions (+ VI labels) and `moodKeysFor()` mapping
@@ -52,11 +56,13 @@ src/
 ├── lib/
 │   └── menu-images.ts      → Shared `image` basename → hashed asset URL lookup
 ├── preview-menu.ts         → `menuPreview` Alpine data: filters, expand state, theme persistence, EN/VI language state
-├── alpine.ts               → Alpine plugins, `mobileNav` store, viewer + preview registrations
+├── handbook.ts             → `handbookPage` Alpine data: hub filter, handbook theme, 1-tap copy (+ webview fallback), TOC highlight
+├── alpine.ts               → Alpine plugins, `mobileNav` store, viewer + preview + handbook registrations
 ├── viewer.ts               → `registerImageViewer`: singleton `open-viewer` relay, drag-down, pinch/wheel/double-tap zoom
 └── styles/
     ├── global.css          → Tailwind import + brand theme variables
-    └── menu-preview.css    → Shared menu warm-dark / paper tokens + component styles
+    ├── menu-preview.css    → Shared menu warm-dark / paper tokens + component styles
+    └── handbook.css        → Handbook-only palette, sticky bar, card/TOC/prose styles (imports global.css)
 
 scripts/
 └── check-menu-order.mjs    → Cross-entry guard: fails the build if two items in one category share `order`
@@ -70,6 +76,11 @@ scripts/
 | Want to change… | File |
 |---|---|
 | Page shell (fonts, meta tags, OG image, analytics) | `src/layouts/MainLayout.astro` |
+| Internal handbook shell (noindex meta, fonts, Dark/Paper bootstrap, header) | `src/layouts/HandbookLayout.astro` |
+| Handbook palette, prose, cards, TOC, copy button styling | `src/styles/handbook.css` (`--hb-*` tokens) |
+| Handbook hub cards / filter placeholder text | `src/pages/handbook/index.astro` |
+| Handbook guide page chrome (breadcrumbs, sibling pills, TOC, back-to-top) | `src/pages/handbook/[slug].astro` |
+| Handbook interactions (filter, theme, copy fallback, TOC highlight) | `src/handbook.ts` |
 | Navigation links, hamburger menu, mobile panel | `src/components/Nav.astro` — uses Alpine.js |
 | Footer (allergy notice, copyright, social links) | `src/components/Footer.astro` |
 | Content max-width (all pages) | `MainLayout.astro` line 73 (`max-w-2xl`) |
@@ -100,6 +111,8 @@ scripts/
 |---|---|
 | Brand colors (`night`, `cream`, `gold`, etc.) | `src/styles/global.css` lines 3-7 |
 | Preview warm-dark / paper palette + toggle styling | `src/styles/menu-preview.css` |
+| Handbook dark / paper palette + prose styling | `src/styles/handbook.css` (`html[data-handbook-theme='dark|paper']`) |
+| Handbook default theme / persistence key | `src/handbook.ts` (`THEME_KEY`) + inline bootstrap in `HandbookLayout.astro` |
 | Preview default theme / persistence key | `src/preview-menu.ts` (`THEME_KEY`), inline script in `MainLayout.astro` |
 | Font stacks (`.font-display`, `.font-body`) | `src/styles/global.css` lines 8-9 |
 | Google Fonts loaded | `MainLayout.astro` lines 60-62 |
@@ -113,6 +126,8 @@ scripts/
 |---|---|
 | Landing page copy + hero CTA | `src/pages/index.astro` |
 | Contact inquiry note | `src/pages/contact.astro` |
+| Handbook hub copy / card summaries | `src/pages/handbook/index.astro` (chrome) + frontmatter `title` / `description` in `src/content/handbook/*.md` |
+| Handbook guide body / Zalo syntax examples | `src/content/handbook/*.md` (canonical source is the linked It's a Plan Doc; re-sync on change) |
 | 404 page copy | `src/pages/404.astro` |
 | SEO `<title>` / `<description>` | Each page's `<MainLayout>` props |
 | Venue info (address, hours, email) | `src/components/HoursLocation.astro` |
@@ -217,6 +232,28 @@ emergency rollback of the Baserow cutover, not for guests.
 
 ---
 
+## Data flow (internal handbook)
+
+```
+It's a Plan Docs (#36, #30, #33, #26)   ← canonical copy for the PO
+            │  manual ingest: strip leading H1, fix broken markdown, add frontmatter
+            ▼
+src/content/handbook/*.md ──► `handbook` collection (glob + Zod)
+            │
+            ├─► handbook/index.astro       (sort by `order`, filter over title/description/badge)
+            └─► handbook/[slug].astro      (render(entry) → <Content /> + headings TOC)
+                        │
+                        ├─ rehype-slug (astro.config.mjs) gives every h2/h3 an id
+                        └─ src/handbook.ts decorates <pre> with Copy buttons and
+                           handles inline-code tap-to-copy at runtime
+```
+
+`updatedAt` is a display string (`2026-12`), not a date field: the web copy is a
+snapshot of the Doc, so bump it whenever the four files are re-synced. Unknown
+`/handbook/<slug>` URLs are not generated and fall through to the branded 404.
+
+---
+
 ## Commands
 
 | Command | Purpose |
@@ -247,6 +284,7 @@ env var.
 - **Pricing format:** `"VND 180k"` (Vietnamese Dong with "k" shorthand)
 - **Images live in `src/assets/images/`** — imported in components via `?url` suffix. YAML `image` values are lookup keys resolved by `src/lib/menu-images.ts` (`resolveMenuImage`). Only root assets (`robots.txt`, `favicon.ico`, `og-image.svg`) and internal static routes (`public/ops-finance/index.html`) remain in `public/`.
 - **Menu theme tokens** live in `src/styles/menu-preview.css`; do not add them to `global.css`. `MainLayout` takes `preview={true}` on `/menu`, `/menu-preview`, and `/menu-v0`.
+- **Handbook theme tokens** live in `src/styles/handbook.css` (`html[data-handbook-theme]`); state key is `impurrfect-handbook-theme`. Do not reuse `data-preview-theme` / `impurrfect-menu-preview-theme`, and never load `HandbookLayout` on a public route.
 - **No React** — pure Astro + Tailwind; client interactivity via Alpine.js
 - **No tests, no linter, no formatter** in the repo
 - **Satoshi and Freight Big Pro** are declared in CSS but not loaded — they resolve to system fallbacks. Only Playfair Display is loaded via Google Fonts.
@@ -270,5 +308,6 @@ All three are in `.gitignore`.
 - **Vercel config:** `vercel.json` — `cleanUrls: true`, redirects `/bar-menu` → `/menu`
 - **Required env var:** `BASEROW_TOKEN` (Baserow database token, read-only is enough) — builds fail without it
 - **Menu routes:** `/menu` (live, Baserow canonical + Featured Carousel, indexed), `/menu-preview` (staging, canonical + complete `testing` rows, `noindex`, unlinked, excluded from the sitemap), `/menu-v0` (hidden YAML archive, `noindex`, unlinked, excluded from the sitemap)
+- **Internal routes:** `/ops-finance` (PIN-gated dashboard) and `/handbook` + `/handbook/[slug]` (crew handbook) — both `noindex, nofollow, noarchive` via meta + `vercel.json` header + `robots.txt`, unlinked, excluded from the sitemap
 - **Cloudflare Page Rule** (do not modify): `meowracle.space/impurrfect-bar*` → `https://impurrfect-bar.meowracle.space/$1` (301)
 - **No CI / no `.github` directory**

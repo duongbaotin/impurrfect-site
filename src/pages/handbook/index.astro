@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import HandbookLayout from '../../layouts/HandbookLayout.astro';
+import BrandNameWord from '../../components/BrandNameWord.astro';
+
+// Internal hub: noindex, unlinked from the public nav, excluded from the sitemap.
+const entries = await getCollection('handbook');
+const guides = entries.sort((a, b) => a.data.order - b.data.order);
+
+// Extra Vietnamese search terms so the crew can find a guide by everyday words
+// that do not appear in its title or summary.
+const extraKeywords: Record<string, string> = {
+  'expense-bot': 'chi phí chi tiêu sổ quỹ zalo bot quỹ 3m két 1m mua đồ đi chợ hoá đơn ghi sổ',
+  'bar-team': 'việc nhóm giao việc zalo bar đội ngũ nhân sự nhắc việc label mua đồ vận hành mèo marketing tài chính',
+  'co-founder-finance': 'tài chính sổ sách chốt sổ cuối tháng lương chia lợi nhuận cổ tức nợ quỹ cuốn chiếu két 1m bù float',
+  'menu-bot': 'menu giá bán công thức pha chế recipe tắt món publish loyverse pos ảnh món phân quyền nhân sự',
+};
+---
+
+<HandbookLayout
+  page="hub"
+  title="Cẩm nang nội bộ - im*purr*fect"
+  description="Cẩm nang tra cứu quy trình vận hành, tài chính và cú pháp Zalo bot nội bộ."
+>
+  <section class="hb-hero">
+    <p class="hb-eyebrow">Internal · Crew access</p>
+    <h1 class="font-display mt-2 text-3xl leading-tight md:text-5xl">
+      <BrandNameWord /> <span class="whitespace-nowrap">Crew &amp; Co-Founder</span> Handbook
+    </h1>
+    <p class="hb-sub font-body mt-3 max-w-2xl text-sm md:text-base">
+      Cẩm nang tra cứu quy trình vận hành, tài chính và cú pháp Zalo bot nội bộ.
+      Mở link là đọc được ngay — không đăng nhập, không mã PIN.
+    </p>
+
+    <div class="mt-6 max-w-xl">
+      <label for="handbook-search" class="sr-only">Tìm nhanh cẩm nang</label>
+      <input
+        id="handbook-search"
+        type="search"
+        class="hb-search"
+        placeholder="Tìm nhanh: chi phí, menu, két, lương…"
+        autocomplete="off"
+        x-model.debounce.120ms="query"
+      />
+      <div class="hb-meta font-body mt-2 flex items-center justify-between text-xs">
+        <span>4 cẩm nang · cập nhật {guides[0]?.data.updatedAt}</span>
+        <button
+          type="button"
+          class="hb-pill"
+          x-show="query !== ''"
+          x-cloak
+          @click="clearFilter()"
+        >Xoá lọc</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-8 grid gap-4 md:grid-cols-2" aria-label="Danh sách cẩm nang">
+    {guides.map((guide) => {
+      const search = [
+        guide.data.title,
+        guide.data.description,
+        guide.data.badge,
+        extraKeywords[guide.id] ?? '',
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return (
+        <a
+          href={`/handbook/${guide.id}`}
+          class="hb-card group"
+          data-search={search}
+          x-show="match($el)"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <span class="text-2xl leading-none" aria-hidden="true">{guide.data.icon}</span>
+            <span class="hb-badge">{guide.data.badge}</span>
+          </div>
+
+          <h2 class="hb-card-title font-display mt-4 text-xl leading-snug">
+            {guide.data.title}
+          </h2>
+          <p class="hb-sub font-body mt-2 flex-1 text-sm leading-relaxed">
+            {guide.data.description}
+          </p>
+
+          <div class="hb-meta font-body mt-5 flex items-center justify-between border-t border-current/10 pt-3 text-[11px]">
+            <span>{guide.data.readTime} đọc</span>
+            <span class="text-gold">
+              Xem cẩm nang <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+
+  <p
+    class="hb-sub font-body mt-8 text-center text-sm"
+    x-show="!hasResults"
+    x-cloak
+  >
+    Không tìm thấy cẩm nang khớp từ khoá. Thử “chi phí”, “menu”, “két” hoặc “lương”.
+  </p>
+</HandbookLayout>

@@ -1,0 +1,93 @@
+---
+// src/layouts/HandbookLayout.astro
+// Standalone shell for the internal /handbook routes. Deliberately does NOT use
+// MainLayout: no public Nav / Footer / hamburger may leak into this page.
+import '../styles/handbook.css';
+import BrandNameWord from '../components/BrandNameWord.astro';
+import faviconSvg from '../assets/images/favicon.svg?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Which handbook Alpine surface this page mounts. */
+  page?: 'hub' | 'article';
+}
+
+const { title, description, page = 'hub' } = Astro.props;
+---
+
+<html lang="vi" data-handbook-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('impurrfect-handbook-theme');
+        document.documentElement.dataset.handbookTheme =
+          saved === 'paper' ? 'paper' : 'dark';
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body x-data="handbookPage" data-handbook-page={page} class="min-h-screen">
+    <header class="hb-topbar">
+      <div class="hb-shell hb-topbar-inner">
+        <a href="/handbook" class="hb-brand font-display text-lg tracking-wide">
+          <BrandNameWord />
+          <span class="hb-meta font-body text-[10px] uppercase tracking-[0.18em] ml-2">handbook</span>
+        </a>
+
+        <div class="hb-theme-switch" role="group" aria-label="Chọn giao diện đọc">
+          <button
+            type="button"
+            class="hb-theme-seg"
+            :data-active="theme === 'dark'"
+            @click="setTheme('dark')"
+            aria-label="Chế độ tối"
+          >🌙 Dark</button>
+          <button
+            type="button"
+            class="hb-theme-seg"
+            :data-active="theme === 'paper'"
+            @click="setTheme('paper')"
+            aria-label="Chế độ giấy"
+          >☀️ Paper</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="hb-shell py-8 md:py-12">
+      <slot />
+    </main>
+
+    <div
+      class="hb-toast"
+      x-show="toast"
+      x-text="toast"
+      x-cloak
+      x-transition.opacity.duration.150ms
+      aria-live="polite"
+    ></div>
+
+    <footer class="hb-foot">
+      <div class="hb-shell flex flex-col gap-2 py-6 text-xs md:flex-row md:items-center md:justify-between">
+        <p>
+          Tài liệu nội bộ <BrandNameWord /> · không lập chỉ mục tìm kiếm.
+        </p>
+        <a href="/handbook">← Về trang cẩm nang</a>
+      </div>
+    </footer>
+  </body>
+</html>

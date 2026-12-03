@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import HandbookLayout from '../../layouts/HandbookLayout.astro';
+import BrandNameWord from '../../components/BrandNameWord.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('handbook');
+  const guides = entries.sort((a, b) => a.data.order - b.data.order);
+
+  return guides.map((entry) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      siblings: guides.map((guide) => ({
+        id: guide.id,
+        title: guide.data.title,
+        icon: guide.data.icon,
+      })),
+    },
+  }));
+}
+
+const { entry, siblings } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+<HandbookLayout
+  page="article"
+  title={`${entry.data.title} - im*purr*fect handbook`}
+  description={entry.data.description}
+>
+  <nav class="hb-crumbs font-body flex items-center gap-2 text-xs" aria-label="Breadcrumb">
+    <a href="/handbook">← Handbook</a>
+    <span aria-hidden="true">/</span>
+    <span class="truncate">{entry.data.title}</span>
+  </nav>
+
+  <header class="mt-4">
+    <div class="flex items-center gap-3">
+      <span class="text-2xl leading-none" aria-hidden="true">{entry.data.icon}</span>
+      <span class="hb-badge">{entry.data.badge}</span>
+    </div>
+
+    <h1 class="font-display mt-3 text-3xl leading-tight md:text-4xl">
+      {entry.data.title}
+    </h1>
+    <p class="hb-sub font-body mt-3 max-w-2xl text-sm md:text-base">
+      {entry.data.description}
+    </p>
+    <p class="hb-meta font-body mt-3 text-[11px] uppercase tracking-[0.14em]">
+      {entry.data.readTime} đọc · cập nhật {entry.data.updatedAt}
+    </p>
+
+    <div class="mt-5 flex flex-wrap gap-2" aria-label="Chuyển nhanh giữa các cẩm nang">
+      {siblings.map((sibling) => (
+        <a
+          href={`/handbook/${sibling.id}`}
+          class="hb-pill"
+          data-active={sibling.id === entry.id ? 'true' : 'false'}
+          aria-current={sibling.id === entry.id ? 'page' : undefined}
+        >
+          <span aria-hidden="true">{sibling.icon}</span> {sibling.title}
+        </a>
+      ))}
+    </div>
+  </header>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_15rem]">
+    <article class="order-2 min-w-0 lg:order-1">
+      <div class="hb-prose">
+        <Content />
+      </div>
+
+      <div class="mt-10 flex items-center justify-between border-t border-[var(--hb-border)] pt-5">
+        <a href="/handbook" class="hb-to-top">← Tất cả cẩm nang</a>
+        <a href="#" class="hb-to-top">↑ Lên đầu trang</a>
+      </div>
+    </article>
+
+    {toc.length > 0 && (
+      <aside class="order-1 self-start lg:order-2 lg:sticky lg:top-20">
+        <nav class="hb-toc max-h-56 overflow-y-auto lg:max-h-[calc(100dvh-7rem)]" aria-label="Mục lục">
+          <p class="hb-toc-title mb-2">Mục lục</p>
+          {toc.map((heading) => (
+            <a href={`#${heading.slug}`} data-depth={heading.depth}>
+              {heading.text}
+            </a>
+          ))}
+        </nav>
+      </aside>
+    )}
+  </div>
+
+  <p class="hb-meta font-body mt-10 text-center text-[11px]">
+    Tài liệu nội bộ <BrandNameWord /> · bản web đồng bộ từ It&apos;s a Plan Docs.
+  </p>
+</HandbookLayout>
