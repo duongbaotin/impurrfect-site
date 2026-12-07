@@ -9,7 +9,7 @@ updatedAt: '2026-12'
 ---
 > **Dành cho:** Toàn bộ nhân sự quán (`Staff` · `Manager` · `Owner`)\
 > **Mục tiêu:** Tra cứu công thức, điều chỉnh giá/menu, tắt/bật món khi hết nguyên liệu, và xuất bản menu lên website + máy POS Loyverse chỉ bằng tin nhắn Zalo tự nhiên.\
-> **Phiên bản:** `v2.1` (Cập nhật ngày 13/11/2026 sau khi hoàn thiện `IMP-48` — gắn/xoá ảnh món)
+> **Phiên bản:** `v2.2` (Cập nhật ngày 07/12/2026 sau khi hoàn thiện `IMP-39` — kết ca & báo cáo đêm `/chot-ca`)
 
 ---
 
