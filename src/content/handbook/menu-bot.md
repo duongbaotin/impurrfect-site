@@ -239,3 +239,26 @@ Ngoài menu, bot còn quản lý **việc nhà của quán** trên bảng riêng
 - **Thứ 4 – Thứ 7 lúc 16:00:** chỉ nhắc việc **tới hạn hôm nay / quá hạn** trước giờ mở cửa. **Không có việc tới hạn → im lặng tuyệt đối.**
 
 > 💡 Việc trên Zalo và việc trên web là **cùng một bảng**: tạo trên web thì Zalo thấy, nhắn xong trên Zalo thì web cập nhật ngay.
+
+---
+
+## 7. Kết Ca & Báo Cáo Đêm — `/chot-ca` (IMP-39)
+
+> Tự động mỗi sáng **05:05 (giờ VN)**, ngay sau khi ca kinh doanh đóng cửa theo quy tắc **chốt ca 05:00** — bill trả sau nửa đêm vẫn thuộc ca tối hôm trước, không bị cắt sang ngày mới.
+
+### 7.1 Báo cáo tự động hằng đêm
+Bot gửi vào **DM riêng của co-founders**:
+- Doanh thu gộp / thuần, giảm giá theo từng loại (Happy Hour, Bạn bè…), COGS lý thuyết + biên lợi nhuận.
+- Số bills, số hoàn tiền, top món bán chạy.
+- Rượu mạnh đã rút lý thuyết (ml ~ chai), lon/chai đã bán.
+- ⚠️ Cảnh báo nguyên liệu tồn dưới par level.
+
+Mọi bill được **lưu trữ vĩnh viễn trên server** (Loyverse chỉ cho xem 31 ngày) và đồng bộ vào tab `POS_Sales` của Google Sheet `P&L - Impurrfect`.
+
+### 7.2 Lệnh chủ quán: `/chot-ca`
+- Gửi `/chot-ca` trong **DM riêng với bot** (chỉ tài khoản chủ quán) để chạy lại báo cáo kết ca bất cứ lúc nào.
+- An toàn chạy lại nhiều lần: bot không trừ kho đôi (idempotent), bill không bị lưu trùng.
+- Ví dụ: chiều nay muốn xem lại số ca tối qua trước giờ mở cửa → nhắn `/chot-ca`.
+
+### 7.3 Lưu ý tồn kho
+- Dòng "còn ~X chai/lon" và cảnh báo par level chỉ chính xác **sau khi hoàn tất đếm kho lần đầu (baseline)** — trước đó bot vẫn báo ml/chai tiêu thụ lý thuyết chính xác từng đêm.
