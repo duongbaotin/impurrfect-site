@@ -37,7 +37,7 @@ updatedAt: '2026-12'
 - **Khi nào thì được nạp bù quỹ 3M ("Cơ Chế Cuốn Chiếu")?**
   - Khi số dư quỹ của bạn **xuống dưới 1.000.000 ₫** (bảng tính báo đỏ `🔴 Cần bù X ₫`):
   - Tài khoản chính của quán sẽ bắn khoản tiền bạn đã chi để kéo quỹ cá nhân về lại đúng **3.000.000 ₫** (được làm nhiều lần trong tháng nếu mua nhiều).
-  - Đổi trạng thái các dòng đã chi từ `Pending` → **`Replenished`**.
+  - Đổi trạng thái các dòng đã chi từ `Pending` → **`Replenished`** (Cột L trong `Expense_Log` tự động đổi sang `Replenished` khi tháng được đánh dấu `Settled` trong `Monthly_Close_Standard`; chỉ cần gõ tay đổi sang `Replenished` nếu quán nạp bù sớm giữa tháng).
 
 ---
 
@@ -70,6 +70,8 @@ Mở dòng của tháng đó lên và gõ 3 ô:
 1. **Tiền mặt thu (Cột C)**: Tổng tiền mặt khách trả trong tháng (đã trừ phần thối).
 2. **Chuyển khoản thu (Cột D)**: Tổng tiền khách quét mã QR vào tài khoản quán.
 3. **Bill sau 12h đêm (Cột E)**: Nếu đêm nay có khách ngồi uống qua 12h đêm, tổng tiền các bill đó gõ vào đây (để tự động dời doanh thu sang tháng sau theo nguyên tắc `Principle`).
+
+> **💡 Lưu ý tự động:** Khi cột V (`Draft / Reconciled / Settled`) được đánh dấu **`Settled`**, toàn bộ các dòng chi tiêu của tháng đó trong `Expense_Log` (Cột L) sẽ **tự động chuyển từ `Pending` sang `Replenished`**. Chỉ cần gõ tay đổi sang `Replenished` nếu quán nạp bù sớm giữa tháng.
 
 ### Bước 3: Xử lý Bill nợ bạn bè & Nhìn "Bảng Lệnh Chuyển Khoản" tự động
 - **Bill nợ bạn bè (như bạn Hạ nợ 386k, QR lỗi 2.293M vào TK Chị Liên):** Doanh thu vẫn ghi nhận đủ; số tiền này sẽ **cấn trừ trực tiếp vào tiền chuyển khoản của người đó** đêm nay. Quán không bị đọng nợ xấu, không thất thoát 1 đồng!
@@ -113,3 +115,26 @@ Mở dòng của tháng đó lên và gõ 3 ô:
 - Đã trả được `13.861.410 ₫` (đạt tiến độ **49%**).
 - **Hiện tại nợ chỉ còn `-14.426.894 ₫`** (Liên+Hưng: `-7.2M`, Hạ: `-3.6M`, Tín: `-3.6M`).
 - Khi con số này chạm mốc `0 ₫`: Toàn bộ 80% lợi nhuận hàng tháng sẽ chính thức trở thành **Cổ tức lợi nhuận chia đều** bỏ túi cá nhân!
+
+---
+
+## 📊 PHẦN 7: DOANH THU & GIÁ VỐN POS TỰ ĐỘNG 100% (IMP-39)
+
+> **Giải phóng hoàn toàn khâu đối soát bán hàng:** Không ai phải mở app Loyverse export file Excel hay gõ tay doanh thu mỗi cuối tháng nữa.
+
+### 1. Tab `POS_Sales` trên file `P&L - Impurrfect` (Tự động điền 05:05 sáng mỗi ngày)
+- Đúng **05:05 sáng mỗi ngày**, bot tự động kéo toàn bộ bill trong đêm từ máy POS Loyverse và điền sẵn một dòng vào tab `POS_Sales`:
+  - `Doanh thu gộp (Gross)` & `Chi tiết giảm giá` (Happy Hour, Bạn bè...)
+  - `Doanh thu thuần (Net)`
+  - `Giá vốn lý thuyết (Theoretical COGS)` & `Tỷ lệ biên lợi nhuận (%)`
+  - `Số lượng bills & số hoàn tiền`
+- Cuối tháng, file P&L tự động lấy tổng doanh thu thuần từ tab này để tính dòng tiền thác nước 6 bước.
+
+### 2. Quy tắc chốt ca đêm 05:00 sáng (Bảo vệ tiền mặt két quán)
+- Một ca làm việc của quán chạy từ **18:00 tối đến ~02:30 sáng**.
+- **Quy tắc:** Mọi bill khách thanh toán sau 00:00 (đến trước 05:00 sáng) **vẫn tự động tính vào doanh thu ca tối hôm trước**!
+- *Ý nghĩa:* Tiền mặt khách trả lúc 01:30 sáng vẫn thuộc ca trực đó, giúp tiền mặt rút ra từ hộc tiền khớp 100% với báo cáo POS mà không bị cắt xẻ đôi sang tháng mới.
+
+### 3. Tab `Inventory_Audit` (Theo dõi đối soát kho)
+- Tab dành riêng cho co-founders kiểm tra độ lệch giữa:  
+  `Tồn đầu kỳ + Hàng mua vào (Expense_Log) - Rượu/bia bán ra (POS) = Tồn lý thuyết vs Tồn thực tế đếm quầy`.

@@ -255,10 +255,16 @@ Bot gửi vào **DM riêng của co-founders**:
 
 Mọi bill được **lưu trữ vĩnh viễn trên server** (Loyverse chỉ cho xem 31 ngày) và đồng bộ vào tab `POS_Sales` của Google Sheet `P&L - Impurrfect`.
 
-### 7.2 Lệnh chủ quán: `/chot-ca`
-- Gửi `/chot-ca` trong **DM riêng với bot** (chỉ tài khoản chủ quán) để chạy lại báo cáo kết ca bất cứ lúc nào.
-- An toàn chạy lại nhiều lần: bot không trừ kho đôi (idempotent), bill không bị lưu trùng.
-- Ví dụ: chiều nay muốn xem lại số ca tối qua trước giờ mở cửa → nhắn `/chot-ca`.
+### 7.2 Lệnh xem báo cáo ca: `/chot-ca` & câu tự nhiên (Dùng được cả Group Chat lẫn DM riêng)
+- Dùng được trong **Group Chat chung của quán** hoặc **DM riêng 1-1** với bot:
+  - Nhắn trong **Group Chat** → Bot trả lời thẳng vào Group cho cả nhóm co-founders cùng xem và đối soát.
+  - Nhắn trong **DM riêng** → Bot trả lời riêng vào DM cho bạn.
+- **Xem báo cáo ca của ngày bất kỳ:**
+  - Lệnh có ngày: `/chot-ca 04/12` hoặc `/chot-ca 05/12`
+  - Câu tự nhiên: `báo cáo ca đêm 04/12`, `kết ca 05/12`, `chốt ca 04/12`
+- **Xem ca gần nhất (hôm qua):**
+  - Gõ lệnh ngắn `/chot-ca` hoặc `báo cáo ca đêm`
+- An toàn chạy lại nhiều lần: Bot không trừ kho đôi (idempotent), bill không bị lưu trùng.
 
 ### 7.3 Lưu ý tồn kho
 - Dòng "còn ~X chai/lon" và cảnh báo par level chỉ chính xác **sau khi hoàn tất đếm kho lần đầu (baseline)** — trước đó bot vẫn báo ml/chai tiêu thụ lý thuyết chính xác từng đêm.

@@ -7,7 +7,6 @@ icon: '📋'
 readTime: '7 phút'
 updatedAt: '2026-12'
 ---
-
 > **Dành cho:** Tín, Hạ, Chị Liên, Anh Hưng & Nhân sự quán **im*purr*fect (a cat dive bar)**.  
 > **Nguyên tắc cốt lõi:** Không bắt ai phải cài thêm app hay học dùng bảng Kanban. 100% việc quán được giao, theo dõi và báo xong ngay trong **Nhóm Zalo quen thuộc** bằng tiếng Việt tự nhiên!
 
@@ -39,7 +38,6 @@ Quán chúng mình có 2 không gian làm việc tách biệt rất rõ ràng:
 Trong nhóm Zalo, chỉ cần gắn thẻ `@Bot impurrfect` ở đầu câu. Nếu nhắn tin riêng (1-1) với Bot thì không cần gắn thẻ.
 
 ### 2.1 Giao việc / Ghi nhớ việc mới
-
 Nhắn người làm + nội dung + (hạn chót nếu có):
 
 | Bạn muốn làm gì | Câu nhắn mẫu vào Zalo | Bot sẽ làm gì |
@@ -55,7 +53,6 @@ Nhắn người làm + nội dung + (hạn chót nếu có):
 ---
 
 ### 2.2 Xem danh sách việc cần làm
-
 Khi muốn biết hôm nay quán có việc gì tồn đọng hoặc ai đang phải làm gì:
 
 - **Xem toàn bộ việc chưa xong của quán:**  
@@ -70,7 +67,6 @@ Khi muốn biết hôm nay quán có việc gì tồn đọng hoặc ai đang ph
 ---
 
 ### 2.3 Báo đã làm xong / Huỷ việc
-
 Khi đã mua xong đồ hoặc sửa xong:
 
 - **Báo xong theo tên việc (Fuzzy match - không cần nhớ số):**  
@@ -78,11 +74,11 @@ Khi đã mua xong đồ hoặc sửa xong:
   👉 `@Bot đã sửa xong quạt`  
   *Bot tự tìm đúng việc mua chanh / sửa quạt và chuyển sang `Done`.*
 - **Báo xong theo mã số thẻ:**  
-  👉 `@Bot xong BAR-1`
+  👉 `@Bot xong BAR-1`  
 - **Đang tiến hành làm:**  
-  👉 `@Bot đang làm BAR-2`
+  👉 `@Bot đang làm BAR-2`  
 - **Không cần làm nữa (Huỷ):**  
-  👉 `@Bot huỷ việc mua đá` (hoặc `@Bot huỷ BAR-3`)
+  👉 `@Bot huỷ việc mua đá` (hoặc `@Bot huỷ BAR-3`)  
 
 ---
 
@@ -97,7 +93,7 @@ Khi đã mua xong đồ hoặc sửa xong:
    - Những việc tạo trực tiếp trong Zalo sẽ **không bị lặp lại thông báo** này.
 2. **Điểm tin đầu tuần (Thứ Ba lúc 12:00 Trưa):**
    - Thứ Ba là ngày đầu tiên quán mở cửa trong tuần (quán nghỉ CN & T2).
-   - Đúng 12:00 trưa, Bot tổng hợp ngắn gọn các việc cần chuẩn bị trong tuần gửi vào nhóm.
+   - Đúng 12:00 trưa, Bot tổng hợp ngắn gọn các việc cần chuẩn bị trong tuần gửi vào nhóm.  
    - **Nếu tuần đó không có việc gì tồn:** Bot **hoàn toàn im lặng**, tuyệt đối không spam tin rác.
 3. **Cảnh báo việc đến hạn (Thứ Tư – Thứ Bảy lúc 16:00 Chiều):**
    - Lúc 16:00 chiều (2 tiếng trước giờ mở quán lúc 18:00), Bot chỉ quét xem có việc nào **hạn chót là hôm nay hoặc đã quá hạn** hay không.
@@ -123,7 +119,6 @@ Trên bảng `BAR`, các công việc được tự động hoặc chủ động
 ## 5. Kịch Bản Mẫu Thực Tế Tại Quán
 
 ### Kịch bản 1: Chiều thứ Tư chuẩn bị mở quán
-
 - **14:00:** Chị Liên kiểm tra kho thấy hết bạc hà, nhắn vào nhóm:  
   `@Bot giao Hạ mua giúp 200g bạc hà trước 17h hôm nay`
 - **14:00:** Bot xác nhận:  
@@ -135,8 +130,7 @@ Trên bảng `BAR`, các công việc được tự động hoặc chủ động
 - 👉 **Kết quả:** Cả nhóm đều biết bạc hà đã có, không ai phải hỏi đi hỏi lại *"Ai mua bạc hà chưa?"*.
 
 ### Kịch bản 2: Tín lên kế hoạch trên laptop buổi sáng
-
-- Tín mở `plan.meowracle.space`, vào dự án **`BAR`**, bấm tạo thẻ: *`Thay dây curoa quạt hút mùi`*, gán cho **Anh Hưng**, hạn Thứ Sáu.
+- Tín mở `plan.meowracle.space`, vào dự án **`BAR`**, bấm tạo thẻ: `Thay dây curoa quạt hút mùi`, gán cho **Anh Hưng**, hạn Thứ Sáu.
 - Trong tích tắc, nhóm Zalo nhận được tin nhắn từ Bot:  
   `📋 Việc mới trên bảng [BAR-11]: Thay dây curoa quạt hút mùi`  
   `• Phụ trách: Anh Hưng · Hạn: T6 20/11`
@@ -152,3 +146,24 @@ Trên bảng `BAR`, các công việc được tự động hoặc chủ động
 2. **Khi có thêm nhân sự mới (Bartender part-time):**
    - Chỉ cần nhân sự mới nhắn tin vào nhóm Zalo, hệ thống tự động ghi nhận Zalo ID vào bảng `staff_roles` trên Baserow.
    - Nếu muốn nhân sự đó nhận việc trên bảng `BAR`, Tín chỉ cần cập nhật tên gọi tắt (`aliases`) trong bảng `staff_roles` là Bot sẽ hiểu ngay.
+
+---
+
+## 7. Quy Tắc Đóng Ca Quầy Bar & Tiền Két 1 Triệu (IMP-39)
+
+Dành riêng cho Bartender / người trực ca đêm. Mục tiêu: **Đơn giản tối đa, không bắt bartender đếm ml mỗi đêm, kiểm soát bằng mắt.**
+
+### 1. Bán gì bấm nấy trên POS Loyverse
+- Mọi ly nước phục vụ khách (kể cả ly comp mời khách quen hay giảm giá bạn bè) đều phải được **bấm bill đóng bàn trên máy POS Loyverse**.
+- Khi bấm bill đúng, hệ thống tự động trừ kho nguyên liệu lý thuyết và tính doanh thu chuẩn 100%.
+
+### 2. Quy tắc "Thùng đổi vỏ chai" (Kiểm soát rượu mạnh)
+- Khi rót hết sạch một chai rượu mạnh (Jim Beam, Gin, Tequila, Chivas...):
+  - **Thả vỏ chai rỗng vào "Thùng đổi vỏ"** dưới quầy bar.
+  - Sau đó mới được lấy chai mới từ tủ kho ra khui.
+- Đầu tuần kiểm kê chỉ cần đếm số vỏ chai rỗng là biết chính xác tuần qua đã dùng hết bao nhiêu chai rượu.
+
+### 3. Đóng ca két tiền 1 triệu (Tiền thối cố định)
+- Cuối ca đóng quán, đếm tổng tiền mặt trong hộc tiền:
+  1. **Rút phần tiền bán được đêm nay:** Cất riêng hoặc nộp vào tài khoản ngân hàng của quán. Con số rút ra này phải khớp với dòng **"Doanh thu tiền mặt"** trên báo cáo POS Loyverse.
+  2. **Chừa lại đúng 1.000.000 ₫ tiền lẻ** trong hộc tiền làm vốn thối cho ca tối hôm sau.
