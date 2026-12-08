@@ -16,7 +16,7 @@ updatedAt: '2026-12'
 ## 📌 PHẦN 1: TÓM TẮT 30 GIÂY (DÀNH CHO CO-FOUNDERS ĐỌC NHANH)
 
 1. **Quán cấp sẵn 3.000.000 ₫ trong tài khoản mỗi người** (Liên 3M, Hạ 3M, Tín 3M) làm quỹ mua sắm ("Quỹ Cuốn Chiếu"). Hết tiền quán lại rót bù, **không ai phải tự bỏ tiền lương cá nhân ra ứng trước nữa**.
-2. **Két 1.000.000 ₫ tại quầy bar dành cho chi lặt vặt < 100k**: Cứ lấy tiền xài (mua đá, chanh tươi, rau thơm, tiền tip ship...), **tuyệt đối không cần ghi giấy note hay giữ bill lẻ**. Cuối tháng chỉ cần đếm số tiền mặt còn lại trong két để nạp bù một lần duy nhất.
+2. **Quầy bar có 2 hộp tiền tách biệt:** Hộp 1 là **Quỹ Float 1M** chỉ dùng cho chi lặt vặt < 100k (đá, chanh, tip ship...) — xài hết quán lại nạp bù cuốn chiếu, **tuyệt đối không cần ghi giấy note hay giữ bill lẻ**. Hộp 2 là **Két Bán Hàng** chỉ nhận tiền mặt khách trả và thối tiền (ngày mùng 1 mượn 1 founder 1M làm vốn thối ban đầu, vài ngày sau có tiền mặt thì rút trả lại).
 3. **Đồ mua > 100k**: Dùng quỹ 3M cá nhân để trả, nhắn 1 dòng vào Zalo hoặc gõ vào sheet `Expense_Log`.
 4. **Lợi nhuận mỗi tháng**: Trích **5% nuôi mèo**, chi trả mặt bằng + nguyên liệu, trích **20% cất vào Hũ Tái Đầu Tư** (để dành sửa quán/mua máy), và **80% còn lại dùng trả dần nợ gốc ban đầu** cho 4 người (Liên+Hưng 50%, Hạ 25%, Tín 25%).
 
@@ -27,9 +27,9 @@ updatedAt: '2026-12'
 ### Quy tắc chia theo mốc 100.000 ₫:
 
 - **DƯỚI 100.000 ₫ (Đá, chanh, sả, tip ship...):**
-  - Lấy tiền mặt từ Két Quán (Box 2).
+  - Lấy tiền mặt từ **Hộp 1 (Quỹ Float 1M tại quầy)**. Tuyệt đối không đụng vào Hộp 2 (Két bán hàng của khách).
   - **KHÔNG CẦN VIẾT NOTE. KHÔNG CẦN GIỮ HOÁ ĐƠN.**
-  - Trần rủi ro cả tháng bị khóa ở 1 triệu. Đổi lại, mọi người hoàn toàn thảnh thơi đầu óc.
+  - Hộp 1 hết tiền giữa tháng thì sao? Nhắn nhóm Zalo, tài khoản quán sẽ bắn nạp bù (refill) lại hộp về mốc 1.000.000 ₫, y hệt cơ chế nạp bù quỹ 3M của các founders.
 - **TRÊN 100.000 ₫ (Rượu, siro, ly, cây thông...):**
   - Dùng quỹ 3M cá nhân mà quán đã chuyển khoản sẵn.
   - Báo cáo bằng cách gõ 1 dòng vào Google Sheet tab `Expense_Log` (hoặc nhắn vào Zalo cú pháp: `[Ngày] - [Món đồ] - [Số tiền]`).
@@ -54,16 +54,16 @@ Thực tế mua bán không tránh khỏi việc quên ghi 1 bịch đá 10k hay
 
 Đêm cuối tháng (như tối nay, 30/11), người đóng ca chỉ cần làm 3 việc:
 
-### Bước 1: Xử lý Két Quán 1M (Mất 30 giây)
-- Mở hộp Két 1M ra đếm tiền mặt thực tế còn lại.
-- **Công thức:** `Chi phí lặt vặt tháng = 1.000.000 ₫ - Tiền mặt đếm được`.
-- *Ví dụ:* Đếm két thấy còn `915.000 ₫` → Tháng này đã xài hết `85.000 ₫`.
-- Nhập **đúng 1 dòng duy nhất** vào `Expense_Log`:
-  - Tên món: `Chi lặt vặt Két Quán Tháng 11`
-  - Số tiền: `85.000 ₫`
-  - Danh mục: `Vận hành`
-  - Nguồn chi: `Két Quán (1M)`
-- Lấy tiền từ doanh thu bỏ bù vào két → Két trở về đúng **1.000.000 ₫ sạch sẽ** cho ngày mùng 1 tháng sau.
+### Bước 1: Xử lý Hộp 1 (Float Chi Vặt 1M) & Hộp 2 (Két Bán Hàng) (Mất 1 phút)
+- **Hộp 1 (Float Chi Vặt 1M):** Đếm tiền mặt thực tế còn lại.  
+  - Công thức: `Chi phí lặt vặt tháng = 1.000.000 ₫ - Tiền mặt đếm được` (nếu trong tháng chưa refill).  
+  - Nhập **đúng 1 dòng duy nhất** vào `Expense_Log`:  
+    - Tên món: `Chi lặt vặt Hộp Quán Tháng X`  
+    - Số tiền: `[Số tiền chênh lệch]`  
+    - Danh mục: `Vận hành`  
+    - Nguồn chi: `Két Quán (1M)`  
+  - Lấy tiền từ doanh thu nạp bù tiền mặt lại vào Hộp 1 → Trở về đúng **1.000.000 ₫ sạch sẽ** cho mùng 1 tháng sau.
+- **Hộp 2 (Két Bán Hàng):** Tiền mặt khách trả tích lũy trong tháng đối soát khớp với dòng "Tiền mặt" trên tab `POS_Sales` (đã được bot tự động đối soát theo chuẩn ca đêm 05:00 sáng).
 
 ### Bước 2: Điền 3 con số vào tab `Monthly_Close_Standard`
 Mở dòng của tháng đó lên và gõ 3 ô:

@@ -149,21 +149,20 @@ Trên bảng `BAR`, các công việc được tự động hoặc chủ động
 
 ---
 
-## 7. Quy Tắc Đóng Ca Quầy Bar & Tiền Két 1 Triệu (IMP-39)
+## 7. Quy Tắc Vận Hành 2 Hộp Tiền Quầy Bar & Đóng Ca (IMP-39)
 
-Dành riêng cho Bartender / người trực ca đêm. Mục tiêu: **Đơn giản tối đa, không bắt bartender đếm ml mỗi đêm, kiểm soát bằng mắt.**
+Dành riêng cho Bartender / người trực ca. Quán bố trí **2 hộp tiền vật lý tách biệt hoàn toàn** tại quầy bar:
 
-### 1. Bán gì bấm nấy trên POS Loyverse
-- Mọi ly nước phục vụ khách (kể cả ly comp mời khách quen hay giảm giá bạn bè) đều phải được **bấm bill đóng bàn trên máy POS Loyverse**.
-- Khi bấm bill đúng, hệ thống tự động trừ kho nguyên liệu lý thuyết và tính doanh thu chuẩn 100%.
+### 1. HỘP 1: Quỹ Chi Tiêu Lặt Vặt 1 Triệu (In-Bar Float 1M)
+- **Mục đích:** Chỉ dùng để chi các khoản mua đồ lặt vặt tại quầy (`< 100.000 ₫`: mua bịch đá, chanh, sả, tiền tip shipper...).
+- **Cơ chế nạp bù (Refill):** Hết tiền cứ báo nhóm, tài khoản quán sẽ bắn tiền nạp bù (refill) lại hộp, y hệt như cơ chế nạp bù quỹ 3M của các co-founders.
+- **Quy tắc vàng:** **Tuyệt đối không bỏ tiền khách trả vào hộp này**, và **không lấy tiền từ hộp này để thối cho khách**.
 
-### 2. Quy tắc "Thùng đổi vỏ chai" (Kiểm soát rượu mạnh)
-- Khi rót hết sạch một chai rượu mạnh (Jim Beam, Gin, Tequila, Chivas...):
-  - **Thả vỏ chai rỗng vào "Thùng đổi vỏ"** dưới quầy bar.
-  - Sau đó mới được lấy chai mới từ tủ kho ra khui.
-- Đầu tuần kiểm kê chỉ cần đếm số vỏ chai rỗng là biết chính xác tuần qua đã dùng hết bao nhiêu chai rượu.
+### 2. HỘP 2: Két Bán Hàng & Tiền Thối Khách (Guest Cash Drawer)
+- **Mục đích:** Nhận tiền mặt khách trả khi khách không chuyển khoản, và lấy tiền từ hộp này để thối lại cho khách khi khách đưa dư.
+- **Tiền thối đầu tháng (Vốn mồi 1M):** Ngày mùng 1 đầu tháng, quán tạm mượn 1 co-founder (ví dụ Hạ) 1.000.000 ₫ tiền lẻ bỏ vào Hộp 2 làm vốn thối. Sau vài ngày hoạt động, khi lượng tiền mặt thu từ khách đã đủ nhiều, quán rút đúng 1.000.000 ₫ tiền mặt trả lại cho co-founder. Từ đó đến cuối tháng, Hộp 2 tự nuôi chính nó.
 
-### 3. Đóng ca két tiền 1 triệu (Tiền thối cố định)
-- Cuối ca đóng quán, đếm tổng tiền mặt trong hộc tiền:
-  1. **Rút phần tiền bán được đêm nay:** Cất riêng hoặc nộp vào tài khoản ngân hàng của quán. Con số rút ra này phải khớp với dòng **"Doanh thu tiền mặt"** trên báo cáo POS Loyverse.
-  2. **Chừa lại đúng 1.000.000 ₫ tiền lẻ** trong hộc tiền làm vốn thối cho ca tối hôm sau.
+### 3. Đóng ca mỗi đêm & POS Loyverse
+- **Bán gì bấm nấy trên POS Loyverse:** Mọi ly nước phục vụ khách (kể cả ly comp mời khách quen hay giảm giá bạn bè) đều phải được **bấm bill đóng bàn trên máy POS Loyverse** để bot tự động trừ kho nguyên liệu lý thuyết và tính doanh thu chuẩn.
+- **Quy tắc "Thùng đổi vỏ chai":** Khi rót hết sạch 1 chai rượu mạnh (Jim Beam, Gin, Tequila, Chivas...), **thả vỏ chai rỗng vào "Thùng đổi vỏ"** dưới quầy bar rồi mới được lấy chai mới từ tủ kho ra khui.
+- **Đóng ca hằng đêm:** Tiền mặt khách trả nằm gọn trong Hộp 2, đối soát khớp với dòng **"Doanh thu tiền mặt"** trên báo cáo POS Loyverse. Hộp 1 chi vặt giữ nguyên độc lập.
