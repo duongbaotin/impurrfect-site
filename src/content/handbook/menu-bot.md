@@ -244,10 +244,10 @@ Ngoài menu, bot còn quản lý **việc nhà của quán** trên bảng riêng
 
 ## 7. Kết Ca & Báo Cáo Đêm — `/chot-ca` (IMP-39)
 
-> Tự động mỗi sáng **05:05 (giờ VN)**, ngay sau khi ca kinh doanh đóng cửa theo quy tắc **chốt ca 05:00** — bill trả sau nửa đêm vẫn thuộc ca tối hôm trước, không bị cắt sang ngày mới.
+> Tự động mỗi sáng **09:00 (giờ VN)**, ngay sau khi ca kinh doanh đóng cửa theo quy tắc **chốt ca 05:00** — bill trả sau nửa đêm vẫn thuộc ca tối hôm trước, không bị cắt sang ngày mới.
 
 ### 7.1 Báo cáo tự động hằng đêm
-Bot gửi vào **DM riêng của co-founders**:
+Bot gửi tự động vào **Group Chat Co-founders** (hoặc gửi riêng khi gõ lệnh trong DM):
 - Doanh thu gộp / thuần, giảm giá theo từng loại (Happy Hour, Bạn bè…), COGS lý thuyết + biên lợi nhuận.
 - Số bills, số hoàn tiền, top món bán chạy.
 - Rượu mạnh đã rút lý thuyết (ml ~ chai), lon/chai đã bán.

@@ -122,8 +122,8 @@ Mở dòng của tháng đó lên và gõ 3 ô:
 
 > **Giải phóng hoàn toàn khâu đối soát bán hàng:** Không ai phải mở app Loyverse export file Excel hay gõ tay doanh thu mỗi cuối tháng nữa.
 
-### 1. Tab `POS_Sales` trên file `P&L - Impurrfect` (Tự động điền 05:05 sáng mỗi ngày)
-- Đúng **05:05 sáng mỗi ngày**, bot tự động kéo toàn bộ bill trong đêm từ máy POS Loyverse và điền sẵn một dòng vào tab `POS_Sales`:
+### 1. Tab `POS_Sales` trên file `P&L - Impurrfect` (Tự động điền 09:00 sáng mỗi ngày)
+- Đúng **09:00 sáng mỗi ngày**, bot tự động kéo toàn bộ bill trong đêm từ máy POS Loyverse và điền sẵn một dòng vào tab `POS_Sales`:
   - `Doanh thu gộp (Gross)` & `Chi tiết giảm giá` (Happy Hour, Bạn bè...)
   - `Doanh thu thuần (Net)`
   - `Giá vốn lý thuyết (Theoretical COGS)` & `Tỷ lệ biên lợi nhuận (%)`
