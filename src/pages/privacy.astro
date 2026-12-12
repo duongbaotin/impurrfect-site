@@ -1,0 +1,62 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import BrandNameWord from '../components/BrandNameWord.astro';
+---
+
+<MainLayout title="privacy - impurrfect" description="What this website does with your data, and how impurrfect (a cat dive bar) handles Google review data inside its own tooling.">
+  <section class="space-y-12">
+    <div class="text-center space-y-4">
+      <h1 class="font-display text-3xl md:text-4xl tracking-widest text-cream">
+        privacy
+      </h1>
+      <div class="h-[1px] w-16 bg-gold mx-auto"></div>
+    </div>
+
+    <div class="space-y-8 font-body text-sm text-stone-400 leading-relaxed">
+      <!-- Vietnamese -->
+      <div class="space-y-4">
+        <p>
+          Trang này chỉ là một trang giới thiệu đơn giản về một quán bar nhỏ ở Sài Gòn. Ở đây không bán gì cả: không có giỏ hàng, không có form đặt bàn, không có đăng nhập. Tụi mình không chạy quảng cáo và không đặt cookie quảng cáo hay cookie theo dõi.
+        </p>
+        <p>
+          Phần đo lường duy nhất là số liệu truy cập và tốc độ tải trang của Vercel, chạy không dùng cookie: chỉ đếm gộp xem một trang có bao nhiêu lượt vào và tải nhanh hay chậm. Không có hồ sơ nào về bạn được dựng lên, và không có gì đi theo bạn sang trang khác.
+        </p>
+        <p>
+          Đánh giá trên Google: hệ thống nội bộ của quán đọc và trả lời các đánh giá được đăng trên Google Business Profile của chính quán, qua Google API (scope <span class="text-cream">business.manage</span>). Bản nháp trả lời do Google Gemini viết, và luôn được chủ quán hoặc quản lý đọc rồi duyệt tay trước khi đăng. Không có gì tự động đăng.
+        </p>
+        <p>
+          Dữ liệu đánh giá (tên người viết, nội dung đánh giá) chỉ nằm trong công cụ của quán — n8n trên server riêng của quán, cùng Baserow / n8n Data Tables để giữ các bản nháp đang chờ duyệt. Tụi mình không bán, không chia sẻ và không dùng dữ liệu đó cho quảng cáo.
+        </p>
+        <p>
+          Mọi câu hỏi về quyền riêng tư, hoặc yêu cầu xoá dữ liệu, gửi về
+          <a href="mailto:impurrfect.space@gmail.com" class="text-cream hover:text-gold transition-colors duration-200 no-underline">impurrfect.space@gmail.com</a>.
+        </p>
+      </div>
+
+      <div class="border-t border-charcoal"></div>
+
+      <!-- English -->
+      <div class="space-y-4">
+        <p>
+          This site is a simple informational page about a small bar in Saigon. It sells nothing: no cart, no booking form, no login. We don't run ads, and we don't set advertising or tracking cookies of our own.
+        </p>
+        <p>
+          The only measurement here is Vercel's cookieless page analytics and speed data — anonymous, aggregate counts of how many people opened a page and how fast it loaded. No profile of you is built, and nothing follows you to another site.
+        </p>
+        <p>
+          Reviews on Google: the bar's internal automation reads reviews published on the bar's own Google Business Profile through Google APIs (scope <span class="text-cream">business.manage</span>). Draft replies are written with Google Gemini and are always read and approved by a bar owner or manager before anything is published. Nothing posts on its own.
+        </p>
+        <p>
+          Review data — names and review text — stays inside the bar's own tooling: n8n on the bar's own server, with Baserow / n8n Data Tables holding replies that are pending approval. We don't sell it, don't share it, and don't use it for advertising.
+        </p>
+        <p>
+          For any privacy question or deletion request, write to
+          <a href="mailto:impurrfect.space@gmail.com" class="text-cream hover:text-gold transition-colors duration-200 no-underline">impurrfect.space@gmail.com</a>.
+        </p>
+        <p class="text-xs">
+          <span class="font-display text-cream normal-case"><BrandNameWord /></span> — 3 Dang Tien Dong, An Khanh, Ho Chi Minh City, Vietnam.
+        </p>
+      </div>
+    </div>
+  </section>
+</MainLayout>

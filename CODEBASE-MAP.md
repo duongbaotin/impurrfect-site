@@ -38,6 +38,7 @@ src/
 │   ├── index.astro         → Landing page (hero + CTA)
 │   ├── about.astro         → Brand story
 │   ├── contact.astro       → Uses HoursLocation + inquiry note
+│   ├── privacy.astro       → Public privacy policy (static, VI + EN; OAuth app publishing requirement)
 │   ├── 404.astro           → Branded 404
 │   ├── menu/index.astro    → Live customer menu (`menuBaserow`, canonical rows + Featured Carousel)
 │   ├── menu-preview/index.astro → Staging menu (`menuBaserowPreview`, canonical + complete `testing` rows, noindex, unlinked)
@@ -128,6 +129,7 @@ scripts/
 |---|---|
 | Landing page copy + hero CTA | `src/pages/index.astro` |
 | Contact inquiry note | `src/pages/contact.astro` |
+| Privacy policy (`/privacy`) | `src/pages/privacy.astro` |
 | Handbook hub copy / card summaries | `src/pages/handbook/index.astro` (chrome) + frontmatter `title` / `description` in `src/content/handbook/*.md` |
 | Handbook guide body / Zalo syntax examples | `src/content/handbook/*.md` (canonical source is the linked It's a Plan Doc; re-run `npm run sync:handbook` on change) |
 | 404 page copy | `src/pages/404.astro` |

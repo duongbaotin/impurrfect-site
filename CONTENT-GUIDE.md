@@ -10,6 +10,7 @@ How to edit site content for **impurrfect (a cat dive bar)** / **impurrfect bar*
 |---|---|
 | Landing page (`/`) | `src/pages/index.astro` |
 | Contact (`/contact`) | `src/pages/contact.astro` |
+| Privacy policy (`/privacy`) | `src/pages/privacy.astro` (static, VI + EN; states the site's own cookie/ad position and how Google review data is handled) |
 | 404 page | `src/pages/404.astro` |
 | Financial & Operating Blueprint (`/ops-finance`) | `public/ops-finance/index.html` (internal-only standalone HTML, synced from `../operation-finance/docs/financial-blueprint.html`). Since `IMP-19` the page is a client-side live dashboard: 3 tabs (Live Dashboard / Guidebook / Simulators), a 4-digit PIN gate stored in `localStorage` (`impurrfect_ops_pin`), and runtime data from the n8n webhook `https://n8n-zalo.meowracle.space/webhook/ops-finance-data` (`x-ops-pin` header, `?refresh=true` to force a sheet re-fetch). Data values are **not** in this HTML anymore — edit the Google Sheet, not the markup. |
 | Internal handbook hub (`/handbook`) | `src/pages/handbook/index.astro` (hero + search/filter chrome) |
@@ -235,6 +236,7 @@ npm run sync:handbook
 - Fetches Docs `36`, `30`, `33`, `26` from `https://plan-api.meowracle.space/mcp` (`get_document`) and cleans the body: drops the duplicate leading `# …` H1, repairs editor noise (broken `****bold**`, stray `**` around inline code, `-→` arrows), decodes HTML entities, and composes Vietnamese diacritics to NFC.
 - Compares with the file ignoring formatting only (blockquotes, blank lines, emphasis/code markers), so a Doc that changed only by editor noise never rewrites a hand-tuned page. A real content change rewrites the body, keeps the existing frontmatter, and bumps `updatedAt` to the current `YYYY-MM`.
 - Idempotent: a second run reports `All 4 handbook pages are up to date.`
+- **Edit the Doc first, then the page.** A local-only edit is undone by the next sync, because the Doc is the source of truth. Locked Docs must be unlocked (`unlock_document`) before they can be patched — re-lock afterwards.
 
 Then review the diff and run `npm run check && npm run build` (the schema rejects a missing/empty field).
 
